@@ -1,0 +1,153 @@
+category: identification
+description: Keywords related to government-issued identification numbers (SSN, passport, national IDs)
+
+# This file contains keywords that commonly appear near identification PII in text.
+# These can be used for context-aware pattern detection to reduce false positives.
+
+categories:
+  ssn:
+    data_category: user.government_id.national_identification_number
+    description: Social Security Number (US)
+    patterns:
+      - ssn
+      - social security
+      - social security number
+      - ss#
+      - ss no
+      - ss number
+      - itin
+      - tin
+      - taxpayer id
+    contexts:
+      - "SSN:"
+      - "Social Security Number:"
+      - "SS#:"
+      - "Tax ID:"
+
+  rrn:
+    data_category: user.government_id.national_identification_number
+    description: Resident Registration Number (Korea)
+    patterns:
+      - rrn
+      - 주민등록번호
+      - 주민번호
+      - resident registration
+      - juminbunho
+      - 住民登録番号
+    contexts:
+      - "주민등록번호:"
+      - "RRN:"
+      - "Resident Registration Number:"
+
+  passport:
+    data_category: user.government_id.passport_number
+    description: Passport numbers
+    patterns:
+      - passport
+      - passport number
+      - passport no
+      - travel document
+      - 여권
+      - 여권번호
+      - パスポート
+      - パスポート番号
+      - 护照
+      - 護照號碼
+      - pasaporte
+      - passeport
+    contexts:
+      - "Passport #:"
+      - "Passport Number:"
+      - "여권번호:"
+      - "パスポート番号:"
+      - "护照号码:"
+      - "Pasaporte:"
+      - "Passeport:"
+
+  national_id:
+    data_category: user.government_id.national_identification_number
+    description: National identification numbers
+    patterns:
+      - national id
+      - id number
+      - id card
+      - identity card
+      - citizen id
+      - national identity
+      - 身份证
+      - 身分證
+      - 身份證號碼
+      - 居民身份证
+      - 주민증
+      - マイナンバー
+      - 個人番號
+      - 個人番号カード
+      - aadhar
+      - aadhaar
+      - pan card
+      - nric
+      - ic number
+      - dni
+      - documento nacional de identidad
+      - nie
+      - cif
+      - cni
+      - carte nationale d'identité
+      - nir
+    contexts:
+      - "ID Number:"
+      - "National ID:"
+      - "Identity Card:"
+      - "身份证号:"
+      - "マイナンバー:"
+      - "Aadhaar:"
+      - "DNI:"
+      - "NIE:"
+      - "CIF:"
+      - "CNI:"
+      - "NIR:"
+
+  drivers_license:
+    data_category: user.government_id.drivers_license_number
+    description: Driver's license numbers
+    patterns:
+      - driver license
+      - drivers license
+      - driver's license
+      - dl
+      - dl number
+      - license number
+      - 운전면허
+      - 운전면허증
+      - 면허증
+      - 運転免許
+      - 運転免許証
+      - 免許証
+      - 驾驶证
+      - 駕駛執照
+      - licencia de conducir
+      - carnet de conducir
+      - permis de conduire
+    contexts:
+      - "Driver's License:"
+      - "DL#:"
+      - "License No:"
+      - "운전면허번호:"
+      - "運転免許証番号:"
+      - "Licencia:"
+      - "Permis:"
+
+metadata:
+  related_categories:
+    - ssn
+    - rrn
+    - passport
+    - national_id
+    - drivers_license
+  severity: critical
+  common_contexts:
+    - government forms
+    - registration forms
+    - employment documents
+    - tax documents
+    - identity verification

@@ -1,0 +1,45 @@
+namespace: us
+description: US Medical and Healthcare patterns (HIPAA)
+
+patterns:
+  - id: user.health_and_medical.npi_id
+    verification: us_npi_valid
+    location: us
+    category: identification
+    description: National Provider Identifier (NPI) - 10-digit unique ID
+    pattern: '[1-9][0-9]{9}'
+    min_digit_run: 10
+    mask: "NPI-**********"
+    examples:
+      match:
+        - "1234567893"
+        - "9876543213"
+      nomatch:
+        - "0123456789"
+        - "123456789"
+    policy:
+      store_raw: false
+      action_on_match: redact
+      severity: high
+    match_type: exactly_matches
+
+  - id: user.health_and_medical.icd10_code
+    location: us
+    category: medical
+    description: ICD-10-CM Diagnosis Code (3 to 7 characters)
+    pattern: '[A-Z][0-9][0-9A-Z](?:\.[0-9A-Z]{1,4})?'
+    min_digit_run: 1
+    mask: "ICD-***"
+    examples:
+      match:
+        - "A00.1"
+        - "Z99.89"
+        - "M54"
+      nomatch:
+        - "123.4"
+        - "ABCD"
+    policy:
+      store_raw: true
+      action_on_match: report
+      severity: medium
+    match_type: exactly_matches

@@ -1,0 +1,867 @@
+version: "2.0"
+region: Common / International
+region_code: COMM
+code_series: 9001-9039
+engine: re-rank/scoring.yml
+reference: reference/common.yml
+
+entities:
+
+  9001:
+    entity: common_email
+    keyword_scores:
+      email: 60
+      e-mail: 60
+      email address: 70
+      contact email: 65
+      mail: 30
+      이메일: 60
+      메일: 40
+      メール: 60
+      Eメール: 65
+      电子邮件: 60
+      電子郵件: 60
+      邮箱: 55
+      电邮: 55
+      correo electrónico: 60
+      courriel: 60
+    context_bonus:
+      "Email:": 25
+      "E-mail:": 25
+      "이메일:": 25
+      "メールアドレス:": 25
+      "Contact:": 15
+    regex_scores:
+      user.contact.email_01: 50             # RFC-compliant format → high specificity
+    sum_example:
+      keyword_hits: [30, 60, 60, 70]   # mail, email, e-mail, email address
+      keyword_avg: 55
+      context_bonus: 0
+      regex_score: 50
+      final_score: 100         # 55+0+50 = 105 → capped
+      label: definite_pii
+
+  9002:
+    entity: common_name_en
+    keyword_scores:
+      name: 40
+      full name: 55
+      first name: 55
+      last name: 55
+      given name: 55
+      surname: 55
+      middle name: 50
+    context_bonus:
+      "Name:": 15
+      "Full Name:": 20
+      "First Name:": 20
+      "Last Name:": 20
+    regex_scores:
+      user.name.name_en_01: 30           # broad First Last pattern
+    sum_example:
+      keyword_hits: [55, 55, 55]
+      keyword_avg: 55
+      context_bonus: 20
+      regex_score: 30
+      final_score: 100         # 55+20+30 = 105 → capped
+      label: definite_pii
+
+  9003:
+    entity: common_date_iso
+    keyword_scores:
+      date of birth: 80
+      dob: 75
+      birthday: 65
+      birth date: 75
+      born: 55
+      생년월일: 80
+      生年月日: 80
+      出生日期: 80
+      fecha de nacimiento: 80
+      date de naissance: 80
+    context_bonus:
+      "DOB:": 30
+      "Date of Birth:": 35
+      "Birthday:": 25
+      "생년월일:": 35
+    regex_scores:
+      user.demographic.date_iso_01: 40          # YYYY-MM-DD is common in logs but DOB context narrows it
+    sum_example:
+      keyword_hits: [80, 75]
+      keyword_avg: 77
+      context_bonus: 35
+      regex_score: 40
+      final_score: 100         # 77+35+40 = 152 → capped
+      label: definite_pii
+
+  9004:
+    entity: common_date_slash
+    keyword_scores:
+      date of birth: 80
+      dob: 75
+      birthday: 65
+      birth date: 75
+      born: 55
+      生年月日: 80
+      생년월일: 80
+    context_bonus:
+      "DOB:": 30
+      "Date of Birth:": 35
+      "Birthday:": 25
+    regex_scores:
+      user.demographic.date_slash_01: 40
+    sum_example:
+      keyword_hits: [80, 75]
+      keyword_avg: 77
+      context_bonus: 35
+      regex_score: 40
+      final_score: 100         # 77+35+40 = 152 → capped
+      label: definite_pii
+
+  9005:
+    entity: common_ipv4
+    keyword_scores:
+      ip: 50
+      ip address: 65
+      ipv4: 65
+      source ip: 70
+      client ip: 70
+      remote ip: 70
+      host: 35
+      server: 30
+      아이피: 55
+      IP주소: 65
+      IP地址: 65
+    context_bonus:
+      "IP:": 25
+      "IP Address:": 30
+      "Client IP:": 30
+    regex_scores:
+      user.device.ipv4_01: 40
+    sum_example:
+      keyword_hits: [65, 70, 70]
+      keyword_avg: 68
+      context_bonus: 30
+      regex_score: 40
+      final_score: 100         # 68+30+40 = 138 → capped
+      label: definite_pii
+
+  9006:
+    entity: common_ipv6
+    keyword_scores:
+      ip: 50
+      ip address: 65
+      ipv6: 70
+      source ip: 70
+      client ip: 70
+      host: 35
+    context_bonus:
+      "IP:": 25
+      "IP Address:": 30
+    regex_scores:
+      user.device.ipv6_01: 40
+    sum_example:
+      keyword_hits: [65, 70, 70]
+      keyword_avg: 68
+      context_bonus: 30
+      regex_score: 40
+      final_score: 100         # 68+30+40 = 138 → capped
+      label: definite_pii
+
+  9007:
+    entity: common_url
+    keyword_scores:
+      url: 55
+      link: 45
+      website: 45
+      web address: 55
+      http: 50
+      https: 50
+      endpoint: 50
+    context_bonus:
+      "URL:": 20
+      "Link:": 15
+    regex_scores:
+      user.contact.url_01: 30               # URLs are broad; context determines sensitivity
+    sum_example:
+      keyword_hits: [55, 55, 50]
+      keyword_avg: 53
+      context_bonus: 20
+      regex_score: 30
+      final_score: 100         # 53+20+30 = 103 → capped
+      label: definite_pii
+
+  9008:
+    entity: common_credit_card_visa
+    keyword_scores:
+      visa: 75
+      credit card: 70
+      card number: 70
+      cc: 65
+      cvv: 65
+      expiry: 55
+      신용카드: 70
+      카드번호: 70
+      カード番号: 70
+      信用卡: 70
+    context_bonus:
+      "Card Number:": 30
+      "Credit Card:": 30
+      "카드번호:": 30
+    regex_scores:
+      user.financial.credit_card_visa_01: 50  # Luhn-validated
+    sum_example:
+      keyword_hits: [75, 70, 65]
+      keyword_avg: 70
+      context_bonus: 30
+      regex_score: 50
+      final_score: 100
+      label: definite_pii
+
+  9009:
+    entity: common_credit_card_mastercard
+    keyword_scores:
+      mastercard: 75
+      credit card: 70
+      card number: 70
+      cc: 65
+      cvv: 65
+      expiry: 55
+    context_bonus:
+      "Card Number:": 30
+      "Credit Card:": 30
+    regex_scores:
+      user.financial.credit_card_mastercard_01: 50
+    sum_example:
+      keyword_hits: [75, 70, 65]
+      keyword_avg: 70
+      context_bonus: 30
+      regex_score: 50
+      final_score: 100
+      label: definite_pii
+
+  9010:
+    entity: common_credit_card_amex
+    keyword_scores:
+      amex: 80
+      american express: 80
+      credit card: 70
+      card number: 70
+      csc: 65
+    context_bonus:
+      "Card Number:": 30
+      "Amex:": 35
+    regex_scores:
+      user.financial.credit_card_amex_01: 50
+    sum_example:
+      keyword_hits: [80, 70, 65]
+      keyword_avg: 72
+      context_bonus: 35
+      regex_score: 50
+      final_score: 100
+      label: definite_pii
+
+  9011:
+    entity: common_credit_card_discover
+    keyword_scores:
+      discover: 75
+      credit card: 70
+      card number: 70
+      cc: 65
+    context_bonus:
+      "Card Number:": 30
+      "Discover:": 30
+    regex_scores:
+      user.financial.credit_card_discover_01: 50
+    sum_example:
+      keyword_hits: [75, 70, 65]
+      keyword_avg: 70
+      context_bonus: 30
+      regex_score: 50
+      final_score: 100
+      label: definite_pii
+
+  9012:
+    entity: common_credit_card_jcb
+    keyword_scores:
+      jcb: 80
+      credit card: 70
+      card number: 70
+      クレジットカード: 70
+      カード番号: 70
+    context_bonus:
+      "Card Number:": 30
+      "JCB:": 35
+    regex_scores:
+      user.financial.credit_card_jcb_01: 50
+    sum_example:
+      keyword_hits: [80, 70, 70]
+      keyword_avg: 73
+      context_bonus: 35
+      regex_score: 50
+      final_score: 100
+      label: definite_pii
+
+  9013:
+    entity: common_credit_card_diners
+    keyword_scores:
+      diners: 80
+      diners club: 80
+      credit card: 70
+      card number: 70
+    context_bonus:
+      "Card Number:": 30
+      "Diners:": 35
+    regex_scores:
+      user.financial.credit_card_diners_01: 50
+    sum_example:
+      keyword_hits: [80, 70, 70]
+      keyword_avg: 73
+      context_bonus: 35
+      regex_score: 50
+      final_score: 100
+      label: definite_pii
+
+  9014:
+    entity: common_crypto_btc
+    keyword_scores:
+      bitcoin: 80
+      btc: 75
+      wallet: 60
+      crypto address: 75
+      btc address: 85
+    context_bonus:
+      "BTC:": 35
+      "Bitcoin Address:": 40
+      "Wallet:": 25
+    regex_scores:
+      user.financial.crypto_btc_p2pkh: 50
+    sum_example:
+      keyword_hits: [80, 75]
+      keyword_avg: 77
+      context_bonus: 35
+      regex_score: 50
+      final_score: 100
+      label: definite_pii
+
+  9015:
+    entity: common_crypto_eth
+    keyword_scores:
+      ethereum: 80
+      eth: 75
+      wallet: 60
+      erc20: 75
+      eth address: 85
+    context_bonus:
+      "ETH:": 35
+      "Ethereum Address:": 40
+      "Wallet:": 25
+    regex_scores:
+      user.financial.crypto_eth_01: 50
+    sum_example:
+      keyword_hits: [80, 75]
+      keyword_avg: 77
+      context_bonus: 35
+      regex_score: 50
+      final_score: 100
+      label: definite_pii
+
+  9016:
+    entity: common_mac_address
+    keyword_scores:
+      mac: 60
+      mac address: 80
+      hardware address: 75
+      physical address: 70
+    context_bonus:
+      "MAC:": 30
+      "MAC Address:": 35
+    regex_scores:
+      user.device.mac_address_01: 45
+    sum_example:
+      keyword_hits: [60, 80]
+      keyword_avg: 70
+      context_bonus: 35
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9017:
+    entity: common_imei
+    keyword_scores:
+      imei: 85
+      device id: 65
+      serial number: 60
+    context_bonus:
+      "IMEI:": 35
+      "IMEI Number:": 40
+    regex_scores:
+      user.device.imei_01: 50
+    sum_example:
+      keyword_hits: [85, 65]
+      keyword_avg: 75
+      context_bonus: 35
+      regex_score: 50
+      final_score: 100
+      label: definite_pii
+
+  9018:
+    entity: common_swift_bic
+    keyword_scores:
+      swift: 80
+      bic: 80
+      swift code: 85
+      bic code: 85
+    context_bonus:
+      "SWIFT:": 35
+      "BIC:": 35
+      "BIC/SWIFT:": 35
+    regex_scores:
+      user.financial.swift_bic: 40
+    sum_example:
+      keyword_hits: [80, 85]
+      keyword_avg: 82
+      context_bonus: 35
+      regex_score: 40
+      final_score: 100
+      label: definite_pii
+
+  9019:
+    entity: common_latitude
+    keyword_scores:
+      latitude: 80
+      lat: 65
+      coordinates: 65
+      gps: 60
+    context_bonus:
+      "Latitude:": 35
+      "Lat:": 25
+    regex_scores:
+      user.location.latitude_01: 35
+    sum_example:
+      keyword_hits: [80, 65]
+      keyword_avg: 72
+      context_bonus: 35
+      regex_score: 35
+      final_score: 100
+      label: definite_pii
+
+  9020:
+    entity: common_longitude
+    keyword_scores:
+      longitude: 80
+      lon: 65
+      lng: 65
+      coordinates: 65
+      gps: 60
+    context_bonus:
+      "Longitude:": 35
+      "Lon:": 25
+      "Lng:": 25
+    regex_scores:
+      user.location.longitude_01: 35
+    sum_example:
+      keyword_hits: [80, 65]
+      keyword_avg: 72
+      context_bonus: 35
+      regex_score: 35
+      final_score: 100
+      label: definite_pii
+
+  9021:
+    entity: common_coordinates_dms
+    keyword_scores:
+      coordinates: 75
+      gps: 70
+      dms: 75
+      latitude: 70
+      longitude: 70
+    context_bonus:
+      "Coordinates:": 35
+      "GPS:": 30
+    regex_scores:
+      user.location.coordinates_dms_01: 45
+    sum_example:
+      keyword_hits: [75, 70]
+      keyword_avg: 72
+      context_bonus: 35
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9022:
+    entity: common_passport_generic
+    keyword_scores:
+      passport: 75
+      passport number: 85
+      travel document: 70
+    context_bonus:
+      "Passport:": 30
+      "Passport Number:": 35
+    regex_scores:
+      user.government_id.generic_passport: 30
+    sum_example:
+      keyword_hits: [75, 85]
+      keyword_avg: 80
+      context_bonus: 35
+      regex_score: 30
+      final_score: 100
+      label: definite_pii
+
+  9023:
+    entity: common_uuid
+    keyword_scores:
+      uuid: 75
+      guid: 75
+      request id: 60
+      trace id: 60
+    context_bonus:
+      "UUID:": 30
+      "GUID:": 30
+    regex_scores:
+      user.unique_id.uuid_01: 45
+    sum_example:
+      keyword_hits: [75, 75]
+      keyword_avg: 75
+      context_bonus: 30
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9024:
+    entity: common_fax_number
+    keyword_scores:
+      "fax number": 75
+      "fax": 65
+      "facsimile": 65
+      "팩스": 65
+      "ファックス": 65
+      "传真": 65
+    context_bonus:
+      "Fax:": 30
+    regex_scores:
+      user.contact.fax_number_01: 45
+    sum_example:
+      keyword_hits: [65, 75]
+      keyword_avg: 70
+      context_bonus: 30
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9025:
+    entity: common_social_profile_url
+    keyword_scores:
+      "social profile": 60
+      "linkedin": 55
+      "github": 50
+      "profile": 35
+      "프로필": 40
+    context_bonus:
+      "LinkedIn:": 25
+      "GitHub:": 25
+    regex_scores:
+      user.contact.social_profile_url_01: 45
+    sum_example:
+      keyword_hits: [55, 60]
+      keyword_avg: 57.5
+      context_bonus: 25
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9026:
+    entity: common_uk_postcode
+    keyword_scores:
+      "postcode": 75
+      "post code": 70
+      "postal code": 60
+      "zip code": 50
+    context_bonus:
+      "Postcode:": 30
+      "Postal Code:": 25
+    regex_scores:
+      user.contact.uk_postcode_01: 35
+    sum_example:
+      keyword_hits: [70, 75]
+      keyword_avg: 72.5
+      context_bonus: 30
+      regex_score: 35
+      final_score: 100
+      label: definite_pii
+
+  9027:
+    entity: common_ca_postal_code
+    keyword_scores:
+      "postal code": 70
+      "code postal": 70
+      "postcode": 50
+      "zip code": 40
+    context_bonus:
+      "Postal Code:": 30
+      "Code postal:": 30
+    regex_scores:
+      user.contact.ca_postal_code_01: 35
+    sum_example:
+      keyword_hits: [70, 70]
+      keyword_avg: 70
+      context_bonus: 30
+      regex_score: 35
+      final_score: 100
+      label: definite_pii
+
+  9028:
+    entity: common_password
+    keyword_scores:
+      "password": 75
+      "passwd": 75
+      "pwd": 65
+      "passphrase": 60
+      "비밀번호": 70
+      "パスワード": 70
+      "密码": 70
+    context_bonus:
+      "Password:": 30
+      "비밀번호:": 30
+    regex_scores:
+      user.authorization.password_assignment_01: 50
+    sum_example:
+      keyword_hits: [75, 75]
+      keyword_avg: 75
+      context_bonus: 30
+      regex_score: 50
+      final_score: 100
+      label: definite_pii
+
+  9029:
+    entity: common_username
+    keyword_scores:
+      "username": 70
+      "user id": 55
+      "login": 45
+      "아이디": 55
+      "ユーザー名": 60
+      "用户名": 60
+    context_bonus:
+      "Username:": 30
+      "User ID:": 25
+    regex_scores:
+      user.account.username_assignment_01: 40
+    sum_example:
+      keyword_hits: [60, 70]
+      keyword_avg: 65
+      context_bonus: 30
+      regex_score: 40
+      final_score: 100
+      label: definite_pii
+
+  9030:
+    entity: common_cookie_header
+    keyword_scores:
+      "set-cookie": 75
+      "cookie": 60
+      "session cookie": 65
+      "session id": 55
+      "쿠키": 55
+    context_bonus:
+      "Cookie:": 25
+      "Set-Cookie:": 30
+    regex_scores:
+      user.device.cookie_header_01: 45
+    sum_example:
+      keyword_hits: [65, 75]
+      keyword_avg: 70
+      context_bonus: 30
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9031:
+    entity: common_ga_cookie_id
+    keyword_scores:
+      "_ga": 65
+      "client id": 55
+      "cookie": 45
+      "tracking cookie": 60
+    context_bonus:
+      "Cookie:": 20
+    regex_scores:
+      user.device.ga_cookie_id_01: 45
+    sum_example:
+      keyword_hits: [60, 65]
+      keyword_avg: 62.5
+      context_bonus: 20
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9032:
+    entity: common_android_id
+    keyword_scores:
+      "android id": 75
+      "device id": 70
+      "ssaid": 70
+      "device identifier": 65
+      "기기 id": 60
+    context_bonus:
+      "Device ID:": 30
+      "Android ID:": 30
+    regex_scores:
+      user.device.android_id_01: 45
+    sum_example:
+      keyword_hits: [70, 75]
+      keyword_avg: 72.5
+      context_bonus: 30
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9033:
+    entity: common_advertising_id
+    keyword_scores:
+      "idfa": 75
+      "gaid": 75
+      "idfv": 70
+      "advertising id": 70
+      "advertising identifier": 70
+    context_bonus:
+      "IDFA:": 30
+      "GAID:": 30
+      "Advertising ID:": 30
+    regex_scores:
+      user.unique_id.advertising_id_01: 45
+    sum_example:
+      keyword_hits: [75, 75]
+      keyword_avg: 75
+      context_bonus: 30
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9034:
+    entity: common_vin
+    keyword_scores:
+      "vin": 70
+      "vehicle identification number": 80
+      "vehicle registration": 60
+    context_bonus:
+      "VIN:": 30
+    regex_scores:
+      user.government_id.vin_01: 50
+    sum_example:
+      keyword_hits: [70, 80]
+      keyword_avg: 75
+      context_bonus: 30
+      regex_score: 50
+      final_score: 100
+      label: definite_pii
+
+  9035:
+    entity: common_license_plate
+    keyword_scores:
+      "license plate": 75
+      "licence plate": 75
+      "number plate": 75
+      "plate number": 70
+      "차량번호": 70
+      "번호판": 65
+      "车牌": 65
+    context_bonus:
+      "License Plate:": 30
+      "차량번호:": 30
+    regex_scores:
+      user.government_id.license_plate_01: 40
+    sum_example:
+      keyword_hits: [75, 75]
+      keyword_avg: 75
+      context_bonus: 30
+      regex_score: 40
+      final_score: 100
+      label: definite_pii
+
+  9036:
+    entity: common_medical_record_number
+    keyword_scores:
+      "mrn": 75
+      "medical record number": 80
+      "medical record": 65
+      "patient id": 70
+      "환자번호": 70
+      "カルテ番号": 70
+    context_bonus:
+      "MRN:": 30
+      "Patient ID:": 30
+    regex_scores:
+      user.health_and_medical.medical_record_number_01: 50
+    sum_example:
+      keyword_hits: [75, 80]
+      keyword_avg: 77.5
+      context_bonus: 30
+      regex_score: 50
+      final_score: 100
+      label: definite_pii
+
+  9037:
+    entity: common_insurance_member_id
+    keyword_scores:
+      "insurance id": 70
+      "member id": 65
+      "subscriber id": 70
+      "beneficiary id": 75
+      "policy number": 55
+      "보험번호": 65
+    context_bonus:
+      "Member ID:": 30
+      "Insurance ID:": 30
+      "Subscriber ID:": 30
+    regex_scores:
+      user.health_and_medical.insurance_member_id_01: 45
+    sum_example:
+      keyword_hits: [70, 75]
+      keyword_avg: 72.5
+      context_bonus: 30
+      regex_score: 45
+      final_score: 100
+      label: definite_pii
+
+  9038:
+    entity: common_genetic_rsid
+    keyword_scores:
+      "snp": 70
+      "rsid": 75
+      "genotype": 65
+      "genetic": 50
+      "genome": 55
+      "유전자": 55
+    context_bonus:
+      "SNP:": 30
+      "Genotype:": 30
+    regex_scores:
+      user.health_and_medical.genetic_rsid_01: 40
+    sum_example:
+      keyword_hits: [70, 75]
+      keyword_avg: 72.5
+      context_bonus: 30
+      regex_score: 40
+      final_score: 100
+      label: definite_pii
+
+  9039:
+    entity: common_dna_sequence
+    keyword_scores:
+      "dna sequence": 80
+      "dna": 60
+      "genome": 55
+      "genomic": 55
+      "genetic": 50
+    context_bonus:
+      "DNA:": 30
+    regex_scores:
+      user.health_and_medical.dna_sequence_01: 45
+    sum_example:
+      keyword_hits: [60, 80]
+      keyword_avg: 70
+      context_bonus: 30
+      regex_score: 45
+      final_score: 100
+      label: definite_pii

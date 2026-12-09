@@ -1,0 +1,122 @@
+namespace: tw
+description: Taiwan other patterns (business ID, names, addresses)
+patterns:
+- id: organization.registration.business_id_01
+  location: tw
+  category: other
+  description: Taiwan Business Uniform Number (8 digits)
+  pattern: '[0-9]{8}'
+  min_digit_run: 8
+  mask: '********'
+  examples:
+    match:
+    - '12345678'
+    - '87654321'
+    - '24681357'
+    - '13579246'
+    nomatch:
+    - '1234567'
+    - '123456789'
+    - A1234567
+    - 1234567A
+    - '123456'
+  policy:
+    store_raw: false
+    action_on_match: report
+    severity: medium
+  priority: 150
+  match_type: exactly_matches
+
+- id: user.name.chinese_name_01
+  location: tw
+  category: name
+  description: Traditional Chinese name (2-4 characters)
+  pattern: '[一-鿿]{2,4}'
+  verification: chinese_name_valid
+  mask: '***'
+  examples:
+    match:
+    - 王小明
+    - 李美麗
+    - 陳志強
+    - 林雅婷
+    - 歐陽修
+    nomatch:
+    - 王
+    - abcd
+    - '123'
+    - A
+    - 學習
+    - 任務
+  policy:
+    store_raw: false
+    action_on_match: redact
+    severity: high
+  metadata:
+    note: Matches Traditional Chinese names with known surname prefixes. Uses surname
+      verification to reduce false positives.
+  match_type: exactly_matches
+- id: user.contact.address_simple_01
+  location: tw
+  category: address
+  description: Taiwan address in Traditional Chinese (city, district, road, number)
+  pattern: '(?:[臺台]北市|新北市|桃園市|[臺台]中市|[臺台]南市|高雄市|基隆市|新竹[市縣]|嘉義[市縣]|苗栗縣|彰化縣|南投縣|雲林縣|屏東縣|宜蘭縣|花蓮縣|[臺台]東縣|澎湖縣|金門縣|連江縣)[一-鿿]{1,}(?:區|鄉|鎮|市)[一-鿿a-zA-Z0-9]+(?:路|街|大道)(?:[一二三四五六七八九十0-9]+段)?(?:[0-9]+巷)?(?:[0-9]+弄)?(?:[0-9]+(?:-[0-9]+)?(?:之[0-9]+)?號)'
+  hit_keywords: ['台北市', '臺北市', '新北市', '桃園市', '台中市', '臺中市', '台南市', '臺南市', '高雄市', '基隆市', '新竹市', '新竹縣', '嘉義市', '嘉義縣', '苗栗縣', '彰化縣', '南投縣', '雲林縣', '屏東縣', '宜蘭縣', '花蓮縣', '台東縣', '臺東縣', '澎湖縣', '金門縣', '連江縣']
+  min_digit_run: 1
+  mask: '***市***區***路***號'
+  examples:
+    match:
+    - 台北市中正區重慶南路一段122號
+    - 台北市大安區忠孝東路四段1號
+    - 新北市板橋區文化路一段188巷17弄1號
+    - 台北市中山區南京東路二段125號
+    - 桃園市桃園區中正路1000號
+    - 高雄市左營區博愛二路999號
+    - 台中市西屯區市政北二路100號
+    - 臺南市中西區民權路二段30號
+    nomatch:
+    - 台北市
+    - '100'
+    - 台北市中正區重慶南路
+    - 重慶南路
+    - invalid address format
+    - 123 Main Street
+    - 東京都渋谷区
+  policy:
+    store_raw: false
+    action_on_match: redact
+    severity: high
+  metadata:
+    note: 'Simplified Taiwan address pattern. Starts from one of the 22 Taiwan cities/counties (an unbounded Han run swallowed leading words in running text). Matches: city/county + district + road + optional section/lane/alley + house number with 號.'
+  match_type: exactly_matches
+- id: user.contact.zipcode_01
+  location: tw
+  category: address
+  description: Taiwan postal code (3 or 5 digits)
+  pattern: '[0-9]{3}(?:[0-9]{2})?'
+  min_digit_run: 3
+  verification: tw_zipcode_valid
+  mask: '***'
+  examples:
+    match:
+    - '100'
+    - '10491'
+    - '234'
+    - '80661'
+    nomatch:
+    - '12'
+    - '1234'
+    - '123456'
+    - A123
+    - '000'
+  policy:
+    store_raw: false
+    action_on_match: report
+    severity: low
+  priority: 150
+  match_type: exactly_matches
+  langs:
+    python: '[0-9]{3}(?:[0-9]{2})?'
+    go: '[0-9]{3}(?:[0-9]{2})?'
+    java: '[0-9]{3}(?:[0-9]{2})?'
+    javascript: '[0-9]{3}(?:[0-9]{2})?'

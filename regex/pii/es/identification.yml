@@ -1,0 +1,105 @@
+namespace: es
+description: Spanish identification documents (DNI, NIE, passport, CIF)
+patterns:
+- id: user.government_id.dni_01
+  location: es
+  category: other
+  description: Spanish DNI (8 digits + letter)
+  pattern: '[0-9]{8}[A-Z]'
+  min_digit_run: 8
+  verification: spain_dni_valid
+  mask: '********-*'
+  examples:
+    match:
+    - 12345678Z
+    - 87654321X
+    - 44444444A
+    nomatch:
+    - 1234567Z
+    - 123456789Z
+    - '12345678'
+    - 12345678A
+  policy:
+    store_raw: false
+    action_on_match: redact
+    severity: critical
+  metadata:
+    note: Spanish DNI (Documento Nacional de Identidad). Uses mod-23 checksum for
+      the letter.
+  priority: 200
+  match_type: exactly_matches
+- id: user.government_id.nie_01
+  location: es
+  category: other
+  description: Spanish NIE (foreigner ID - letter + 7 digits + letter)
+  pattern: '[XYZ][0-9]{7}[A-Z]'
+  min_digit_run: 7
+  verification: spain_nie_valid
+  mask: '*-*******-*'
+  examples:
+    match:
+    - X1234567L
+    - Y1234567X
+    - Z1234567R
+    nomatch:
+    - A1234567L
+    - X123456L
+    - X12345678L
+    - X1234567A
+  policy:
+    store_raw: false
+    action_on_match: redact
+    severity: critical
+  metadata:
+    note: Spanish NIE (Número de Identidad de Extranjero) for non-Spanish residents.
+      Uses mod-23 checksum.
+  priority: 200
+  match_type: exactly_matches
+- id: user.government_id.passport_01
+  location: es
+  category: passport
+  description: Spanish passport number (3 letters + 6 digits)
+  pattern: '[A-Z]{3}[0-9]{6}'
+  min_digit_run: 6
+  mask: '*********'
+  examples:
+    match:
+    - AAA123456
+    - ZZZ999999
+    - ABC000001
+    nomatch:
+    - AA123456
+    - AAA12345
+    - AAA1234567
+  policy:
+    store_raw: false
+    action_on_match: redact
+    severity: high
+  metadata:
+    note: Spanish Pasaporte number.
+  priority: 180
+  match_type: exactly_matches
+- id: organization.tax_id.cif_01
+  location: es
+  category: other
+  description: Spanish CIF (Business tax ID - letter + 7 digits + control character)
+  pattern: '[A-HJKLMNPQSVW][0-9]{7}[0-9A-J]'
+  min_digit_run: 7
+  mask: '*-*******-*'
+  examples:
+    match:
+    - A12345678
+    - B87654321
+    - G4444444A
+    nomatch:
+    - Z12345678
+    - A1234567
+    - A123456789
+  policy:
+    store_raw: false
+    action_on_match: redact
+    severity: high
+  metadata:
+    note: Spanish CIF (Código de Identificación Fiscal) for businesses.
+  priority: 150
+  match_type: exactly_matches

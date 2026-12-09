@@ -1,0 +1,142 @@
+category: financial
+description: Keywords related to financial information detection (bank accounts, credit cards, IBAN)
+
+# This file contains keywords that commonly appear near financial PII in text.
+# These can be used for context-aware pattern detection to reduce false positives.
+
+categories:
+  bank:
+    data_category: user.financial.bank_account
+    description: Bank account numbers and related terms
+    patterns:
+      - bank
+      - account
+      - checking
+      - savings
+      - routing
+      - transit
+      - sort code
+      - account number
+      - acct
+      - acc
+      - bnk
+      - wire transfer
+      - depository
+      - account holder
+      - beneficiary
+      - payee
+      - 계좌
+      - 계좌번호
+      - 은행
+      - 통장
+      - 송금
+      - 예금주
+      - 무통장
+      - 口座
+      - 銀行
+      - 振込
+      - 預金
+      - 通帳
+      - 名義
+      - 名義人
+      - 受取人
+      - 账号
+      - 帳號
+      - 銀行賬號
+      - 銀行帳號
+      - 户名
+      - 戶名
+      - 收款人
+      - 账户名
+      - 帳戶名
+      - banco
+      - cuenta
+      - número de cuenta
+      - banque
+      - compte
+      - numéro de compte
+      - titulaire
+      - bénéficiaire
+    contexts:
+      - "bank account:"
+      - "account number:"
+      - "routing number:"
+      - "계좌번호:"
+      - "口座番号:"
+      - "银行账号:"
+      - "銀行帳號:"
+      - "예금주:"
+      - "Cuenta:"
+      - "Numéro de compte:"
+
+  credit_card:
+    data_category: user.financial.credit_card
+    description: Credit card numbers and related terms
+    patterns:
+      - credit card
+      - debit card
+      - card number
+      - card no
+      - cc
+      - visa
+      - mastercard
+      - amex
+      - american express
+      - discover
+      - jcb
+      - unionpay
+      - diners
+      - cvv
+      - cvc
+      - expiry
+      - expiration
+      - 신용카드
+      - 카드번호
+      - クレジットカード
+      - カード番号
+      - 信用卡
+      - 卡号
+      - 卡號
+      - tarjeta de crédito
+      - tarjeta de débito
+      - carte de crédit
+      - carte de débit
+    contexts:
+      - "card number:"
+      - "credit card:"
+      - "cvv:"
+      - "exp:"
+      - "카드번호:"
+      - "カード番号:"
+      - "信用卡号:"
+      - "信用卡號:"
+      - "Tarjeta:"
+      - "Carte:"
+
+  iban:
+    data_category: user.financial.bank_account
+    description: International Bank Account Number
+    patterns:
+      - iban
+      - international bank account
+      - sepa
+      - bic
+      - swift
+      - swift code
+    contexts:
+      - "IBAN:"
+      - "BIC/SWIFT:"
+      - "Account (IBAN):"
+
+metadata:
+  related_categories:
+    - bank
+    - credit_card
+    - iban
+  severity: critical
+  common_contexts:
+    - forms
+    - payment pages
+    - invoices
+    - bank statements
+    - financial documents

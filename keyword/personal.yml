@@ -1,0 +1,151 @@
+category: personal
+description: Keywords related to personal information (names, dates of birth, etc.)
+
+# This file contains keywords that commonly appear near personal PII in text.
+# These can be used for context-aware pattern detection.
+
+categories:
+  name:
+    data_category: user.name
+    description: Personal names
+    patterns:
+      - name
+      - full name
+      - first name
+      - last name
+      - given name
+      - family name
+      - surname
+      - middle name
+      - 이름
+      - 성명
+      - 名前
+      - 氏名
+      - 姓名
+      - 名字
+      - nombre
+      - apellido
+      - nom
+      - prénom
+    contexts:
+      - "Name:"
+      - "Full Name:"
+      - "First Name:"
+      - "Last Name:"
+      - "이름:"
+      - "氏名:"
+      - "姓名:"
+      - "Nombre:"
+      - "Apellido:"
+      - "Nom:"
+      - "Prénom:"
+
+  date_of_birth:
+    data_category: user.demographic.date_of_birth
+    description: Date of birth
+    patterns:
+      - dob
+      - date of birth
+      - birth date
+      - birthday
+      - born
+      - birth
+      - bir
+      - b-day
+      - 생년월일
+      - 생일
+      - 生年月日
+      - 出生日期
+      - fecha de nacimiento
+      - date de naissance
+    contexts:
+      - "DOB:"
+      - "Date of Birth:"
+      - "Birthday:"
+      - "생년월일:"
+      - "생일:"
+      - "生年月日:"
+      - "出生日期:"
+      - "Fecha de nacimiento:"
+      - "Date de naissance:"
+
+  age:
+    data_category: user.demographic.age_range
+    description: Age information
+    patterns:
+      - age
+      - years old
+      - 나이
+      - 年齢
+      - 年龄
+      - 年齡
+      - edad
+      - âge
+    contexts:
+      - "Age:"
+      - "Years old:"
+      - "나이:"
+      - "年齢:"
+      - "年龄:"
+      - "年齡:"
+      - "Edad:"
+      - "Âge:"
+
+  gender:
+    data_category: user.demographic.gender
+    description: Gender information
+    patterns:
+      - gender
+      - sex
+      - male
+      - female
+      - 성별
+      - 性別
+      - 性别
+      - género
+      - sexo
+      - genre
+      - sexe
+    contexts:
+      - "Gender:"
+      - "Sex:"
+      - "성별:"
+      - "性別:"
+      - "性别:"
+      - "Género:"
+      - "Sexe:"
+
+  nationality:
+    data_category: user.demographic.nationality
+    description: Nationality/citizenship
+    patterns:
+      - nationality
+      - citizenship
+      - citizen
+      - country of citizenship
+      - 국적
+      - 国籍
+      - nacionalidad
+      - nationalité
+    contexts:
+      - "Nationality:"
+      - "Citizenship:"
+      - "국적:"
+      - "国籍:"
+      - "Nacionalidad:"
+      - "Nationalité:"
+
+metadata:
+  related_categories:
+    - name
+    - date_of_birth
+    - age
+    - gender
+    - nationality
+  severity: medium
+  common_contexts:
+    - registration forms
+    - employment applications
+    - medical records
+    - personal profiles
+    - identity documents

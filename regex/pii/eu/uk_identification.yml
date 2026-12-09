@@ -1,0 +1,25 @@
+namespace: eu
+description: UK National Identification Numbers (UK remains common in many PII datasets)
+
+patterns:
+  - id: user.government_id.uk_nino_02
+    verification: uk_nino_valid
+    location: eu
+    category: identification
+    description: UK National Insurance Number (NINO)
+    pattern: '[A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z][0-9]{6}[A-D]'
+    min_digit_run: 6
+    flags: [IGNORECASE]
+    mask: "**-**-**-*"
+    examples:
+      match:
+        - "AB123456C"
+        - "AA000000A"
+      nomatch:
+        - "DF123456G"
+        - "QQ123456C"
+    policy:
+      store_raw: false
+      action_on_match: redact
+      severity: critical
+    match_type: exactly_matches

@@ -1,0 +1,24 @@
+namespace: comm
+description: URL patterns
+patterns:
+- id: user.contact.url_01
+  location: comm
+  category: other
+  description: URL with http/https protocol
+  pattern: 'https?://(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&/=]*)'
+  hit_keywords: ['http']
+  flags:
+  - IGNORECASE
+  mask: https://***
+  examples:
+    match:
+    - https://example.com
+    - http://www.test.org/path?query=value
+    nomatch:
+    - ftp://example.com
+    - example.com
+  policy:
+    store_raw: true
+    action_on_match: report
+    severity: low
+  match_type: exactly_matches

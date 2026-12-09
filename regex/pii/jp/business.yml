@@ -1,0 +1,24 @@
+namespace: jp
+description: Japanese Business and Corporate Identification
+
+patterns:
+  - id: organization.registration.jp_corporate_number
+    verification: jp_corporate_number_valid
+    location: jp
+    category: identification
+    description: Japanese Corporate Number (法人番号 - 13 digits)
+    pattern: '[1-9][0-9]{12}'
+    min_digit_run: 13
+    mask: "JP-*************"
+    examples:
+      match:
+        - "9234567890123"
+        - "2000012345678"
+      nomatch:
+        - "0123456789012"
+        - "123456789012"
+    policy:
+      store_raw: true
+      action_on_match: report
+      severity: medium
+    match_type: exactly_matches

@@ -1,0 +1,113 @@
+category: network
+description: Keywords related to network identifiers (IP addresses, URLs, domains)
+
+# This file contains keywords that commonly appear near network-related patterns in text.
+# These can be used for context-aware pattern detection.
+
+categories:
+  ip_address:
+    data_category: user.device.ip_address
+    description: IP addresses (IPv4/IPv6)
+    patterns:
+      - ip
+      - ip address
+      - ip addr
+      - ipv4
+      - ipv6
+      - host
+      - server
+      - endpoint
+      - source ip
+      - destination ip
+      - client ip
+      - remote ip
+      - local ip
+      - private ip
+      - public ip
+      - 아이피
+      - IP주소
+      - IPアドレス
+      - IP地址
+      - dirección IP
+      - adresse IP
+    contexts:
+      - "IP:"
+      - "IP Address:"
+      - "Server:"
+      - "Host:"
+      - "Source:"
+      - "Destination:"
+      - "Client IP:"
+      - "IP地址:"
+      - "IP:"
+
+  url:
+    data_category: user.contact.url
+    description: URLs and web addresses
+    patterns:
+      - url
+      - link
+      - website
+      - web address
+      - http
+      - https
+      - domain
+      - hostname
+      - endpoint
+      - api endpoint
+      - 링크
+      - 웹사이트
+      - 주소
+      - リンク
+      - ウェブサイト
+      - 链接
+      - 网址
+      - 网页
+      - enlace
+      - sitio web
+      - lien
+      - site web
+    contexts:
+      - "URL:"
+      - "Link:"
+      - "Website:"
+      - "Endpoint:"
+      - "网址:"
+      - "Enlace:"
+      - "Lien:"
+
+  mac_address:
+    data_category: user.device.mac_address
+    description: MAC addresses
+    patterns:
+      - mac
+      - mac address
+      - hardware address
+      - physical address
+      - ethernet address
+      - network adapter
+      - 맥주소
+      - MACアドレス
+      - MAC地址
+      - 物理地址
+      - dirección física
+      - adresse physique
+    contexts:
+      - "MAC:"
+      - "MAC Address:"
+      - "Hardware Address:"
+      - "MAC地址:"
+      - "Dirección física:"
+
+metadata:
+  related_categories:
+    - ip
+    - url
+    - mac_address
+  severity: low
+  common_contexts:
+    - log files
+    - network configurations
+    - system diagnostics
+    - api documentation
+    - server settings
