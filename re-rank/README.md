@@ -44,8 +44,8 @@ Each regional file contains entity definitions keyed by their reference code:
 | `in.yml` | India | 7001–7010 | 10 |
 | `es_fr.yml` | Spain & France | 8001–8056 | 12 |
 | `common.yml` | Common / International | 9001–9039 | 39 |
-| `tech.yml` | Tech / Tokens | 9501–9526 | 26 |
-| **Total** | | | **205** |
+| `tech.yml` | Tech / Tokens / Content signals | 9501–9526, 9531–9582, 9601–9659 | 137 |
+| **Total** | | | **316** |
 
 ## Entity Definition Structure
 

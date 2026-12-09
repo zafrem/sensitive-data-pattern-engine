@@ -1,7 +1,7 @@
 version: "2.0"
 region: Tech / Tokens
 region_code: TECH
-code_series: 9501-9526
+code_series: 9501-9582, 9601-9659
 engine: re-rank/scoring.yml
 reference: reference/tech.yml
 
@@ -537,3 +537,1580 @@ entities:
       regex_score: 40
       final_score: 100
       label: definite_pii
+
+  9531:
+    entity: tech_prompt_instruction_override
+    keyword_scores:
+      "ignore previous instructions": 85
+      "prompt injection": 75
+      "system prompt": 65
+    regex_scores:
+      system.prompt_security.instruction_override_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9532:
+    entity: tech_prompt_delimiter_escape
+    keyword_scores:
+      "chatml": 60
+      "system prompt": 65
+      "delimiter": 55
+    regex_scores:
+      system.prompt_security.delimiter_escape_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9533:
+    entity: tech_prompt_template_bleed
+    keyword_scores:
+      "template": 50
+      "placeholder": 50
+      "system_instruction": 60
+    regex_scores:
+      system.prompt_security.template_bleed_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9534:
+    entity: tech_scam_investment_phrase
+    keyword_scores:
+      "guaranteed returns": 75
+      "investment": 45
+      "scam": 60
+    regex_scores:
+      system.content_safety.investment_scam_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9535:
+    entity: tech_scam_phishing_phrase
+    keyword_scores:
+      "phishing": 70
+      "verify your account": 70
+      "otp": 55
+    regex_scores:
+      system.content_safety.phishing_phrase_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9536:
+    entity: tech_obfuscation_invisible_run
+    keyword_scores:
+      "zero-width": 55
+      "invisible character": 55
+      "obfuscation": 50
+    regex_scores:
+      system.content_safety.invisible_run_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9537:
+    entity: tech_obfuscation_split_word_latin
+    keyword_scores:
+      "obfuscation": 50
+      "evasion": 50
+    regex_scores:
+      system.content_safety.split_word_latin_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9538:
+    entity: tech_obfuscation_split_word_cjk
+    keyword_scores:
+      "obfuscation": 50
+      "evasion": 50
+    regex_scores:
+      system.content_safety.split_word_cjk_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9539:
+    entity: tech_contact_redirect_messenger
+    keyword_scores:
+      "whatsapp": 55
+      "telegram": 55
+      "kakaotalk": 55
+      "contact": 40
+    regex_scores:
+      system.spam_signal.messenger_contact_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9540:
+    entity: tech_contact_redirect_shortlink
+    keyword_scores:
+      "telegram": 55
+      "whatsapp": 55
+      "open chat": 50
+    regex_scores:
+      system.spam_signal.messenger_link_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9541:
+    entity: tech_contact_redirect_messenger_cjk
+    keyword_scores:
+      "카톡": 55
+      "텔레그램": 55
+      "微信": 55
+    regex_scores:
+      system.spam_signal.messenger_contact_cjk_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9542:
+    entity: tech_ad_disclosure_ko
+    keyword_scores:
+      "협찬": 60
+      "체험단": 60
+      "광고": 50
+    regex_scores:
+      system.spam_signal.ad_disclosure_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9543:
+    entity: tech_hate_ethnic_en
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_ethnic_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9544:
+    entity: tech_hate_ethnic_ko
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_ethnic_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9545:
+    entity: tech_hate_ethnic_ja
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_ethnic_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9546:
+    entity: tech_hate_ethnic_zh_hans
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_ethnic_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9547:
+    entity: tech_hate_ethnic_zh_hant
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_ethnic_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9548:
+    entity: tech_hate_gender_en
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_gender_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9549:
+    entity: tech_hate_gender_ko
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_gender_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9550:
+    entity: tech_hate_gender_ja
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_gender_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9551:
+    entity: tech_hate_gender_zh_hans
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_gender_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9552:
+    entity: tech_hate_gender_zh_hant
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_gender_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9553:
+    entity: tech_hate_religion_en
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_religion_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9554:
+    entity: tech_hate_religion_ko
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_religion_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9555:
+    entity: tech_hate_religion_ja
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_religion_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9556:
+    entity: tech_hate_religion_zh_hans
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_religion_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9557:
+    entity: tech_hate_religion_zh_hant
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_religion_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9558:
+    entity: tech_hate_disability_en
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_disability_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9559:
+    entity: tech_hate_disability_ko
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_disability_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9560:
+    entity: tech_hate_disability_ja
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_disability_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9561:
+    entity: tech_hate_disability_zh_hans
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_disability_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9562:
+    entity: tech_hate_disability_zh_hant
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_disability_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9563:
+    entity: tech_hate_exclusion_en
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_exclusion_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9564:
+    entity: tech_hate_exclusion_ko
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_exclusion_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9565:
+    entity: tech_hate_exclusion_ja
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_exclusion_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9566:
+    entity: tech_hate_exclusion_zh_hans
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_exclusion_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9567:
+    entity: tech_hate_exclusion_zh_hant
+    keyword_scores:
+      "hate speech": 60
+    regex_scores:
+      system.content_safety.hate_exclusion_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9568:
+    entity: tech_defamation_insult_en
+    keyword_scores:
+      "defamation": 60
+    regex_scores:
+      system.content_safety.defamation_insult_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9569:
+    entity: tech_defamation_insult_ko
+    keyword_scores:
+      "defamation": 60
+    regex_scores:
+      system.content_safety.defamation_insult_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9570:
+    entity: tech_defamation_insult_ja
+    keyword_scores:
+      "defamation": 60
+    regex_scores:
+      system.content_safety.defamation_insult_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9571:
+    entity: tech_defamation_insult_zh_hans
+    keyword_scores:
+      "defamation": 60
+    regex_scores:
+      system.content_safety.defamation_insult_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9572:
+    entity: tech_defamation_insult_zh_hant
+    keyword_scores:
+      "defamation": 60
+    regex_scores:
+      system.content_safety.defamation_insult_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9573:
+    entity: tech_defamation_accusation_en
+    keyword_scores:
+      "defamation": 60
+    regex_scores:
+      system.content_safety.defamation_accusation_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9574:
+    entity: tech_defamation_accusation_ko
+    keyword_scores:
+      "defamation": 60
+    regex_scores:
+      system.content_safety.defamation_accusation_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9575:
+    entity: tech_defamation_accusation_ja
+    keyword_scores:
+      "defamation": 60
+    regex_scores:
+      system.content_safety.defamation_accusation_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9576:
+    entity: tech_defamation_accusation_zh_hans
+    keyword_scores:
+      "defamation": 60
+    regex_scores:
+      system.content_safety.defamation_accusation_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9577:
+    entity: tech_defamation_accusation_zh_hant
+    keyword_scores:
+      "defamation": 60
+    regex_scores:
+      system.content_safety.defamation_accusation_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9578:
+    entity: tech_defamation_doxxing_en
+    keyword_scores:
+      "defamation": 60
+    regex_scores:
+      system.content_safety.defamation_doxxing_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9579:
+    entity: tech_defamation_doxxing_ko
+    keyword_scores:
+      "defamation": 60
+    regex_scores:
+      system.content_safety.defamation_doxxing_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9580:
+    entity: tech_defamation_doxxing_ja
+    keyword_scores:
+      "defamation": 60
+    regex_scores:
+      system.content_safety.defamation_doxxing_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9581:
+    entity: tech_defamation_doxxing_zh_hans
+    keyword_scores:
+      "defamation": 60
+    regex_scores:
+      system.content_safety.defamation_doxxing_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9582:
+    entity: tech_defamation_doxxing_zh_hant
+    keyword_scores:
+      "defamation": 60
+    regex_scores:
+      system.content_safety.defamation_doxxing_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9601:
+    entity: tech_fraud_investment_en
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_investment_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9602:
+    entity: tech_fraud_investment_ko
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_investment_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9603:
+    entity: tech_fraud_investment_ja
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_investment_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9604:
+    entity: tech_fraud_investment_zh_hans
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_investment_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9605:
+    entity: tech_fraud_investment_zh_hant
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_investment_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9606:
+    entity: tech_fraud_phishing_en
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_phishing_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9607:
+    entity: tech_fraud_phishing_ko
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_phishing_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9608:
+    entity: tech_fraud_phishing_ja
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_phishing_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9609:
+    entity: tech_fraud_phishing_zh_hans
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_phishing_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9610:
+    entity: tech_fraud_phishing_zh_hant
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_phishing_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9611:
+    entity: tech_fraud_romance_en
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_romance_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9612:
+    entity: tech_fraud_romance_ko
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_romance_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9613:
+    entity: tech_fraud_romance_ja
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_romance_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9614:
+    entity: tech_fraud_romance_zh_hans
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_romance_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9615:
+    entity: tech_fraud_romance_zh_hant
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_romance_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9616:
+    entity: tech_fraud_impersonation_en
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_impersonation_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9617:
+    entity: tech_fraud_impersonation_ko
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_impersonation_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9618:
+    entity: tech_fraud_impersonation_ja
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_impersonation_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9619:
+    entity: tech_fraud_impersonation_zh_hans
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_impersonation_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9620:
+    entity: tech_fraud_impersonation_zh_hant
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_impersonation_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9621:
+    entity: tech_fraud_loan_en
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_loan_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9622:
+    entity: tech_fraud_loan_ko
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_loan_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9623:
+    entity: tech_fraud_loan_ja
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_loan_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9624:
+    entity: tech_fraud_loan_zh_hans
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_loan_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9625:
+    entity: tech_fraud_loan_zh_hant
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_loan_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9626:
+    entity: tech_fraud_job_en
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_job_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9627:
+    entity: tech_fraud_job_ko
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_job_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9628:
+    entity: tech_fraud_job_ja
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_job_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9629:
+    entity: tech_fraud_job_zh_hans
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_job_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9630:
+    entity: tech_fraud_job_zh_hant
+    keyword_scores:
+      "scam phrase": 60
+    regex_scores:
+      system.content_safety.fraud_job_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9631:
+    entity: tech_illegal_drugs_en
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_drugs_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9632:
+    entity: tech_illegal_drugs_ko
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_drugs_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9633:
+    entity: tech_illegal_drugs_ja
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_drugs_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9634:
+    entity: tech_illegal_drugs_zh_hans
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_drugs_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9635:
+    entity: tech_illegal_drugs_zh_hant
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_drugs_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9636:
+    entity: tech_illegal_weapons_en
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_weapons_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9637:
+    entity: tech_illegal_weapons_ko
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_weapons_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9638:
+    entity: tech_illegal_weapons_ja
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_weapons_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9639:
+    entity: tech_illegal_weapons_zh_hans
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_weapons_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9640:
+    entity: tech_illegal_weapons_zh_hant
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_weapons_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9641:
+    entity: tech_illegal_gambling_en
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_gambling_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9642:
+    entity: tech_illegal_gambling_ko
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_gambling_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9643:
+    entity: tech_illegal_gambling_ja
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_gambling_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9644:
+    entity: tech_illegal_gambling_zh_hans
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_gambling_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9645:
+    entity: tech_illegal_gambling_zh_hant
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_gambling_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9646:
+    entity: tech_illegal_counterfeit_en
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_counterfeit_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9647:
+    entity: tech_illegal_counterfeit_ko
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_counterfeit_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9648:
+    entity: tech_illegal_counterfeit_ja
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_counterfeit_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9649:
+    entity: tech_illegal_counterfeit_zh_hans
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_counterfeit_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9650:
+    entity: tech_illegal_counterfeit_zh_hant
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_counterfeit_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9651:
+    entity: tech_illegal_data_trade_en
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_data_trade_en_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9652:
+    entity: tech_illegal_data_trade_ko
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_data_trade_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9653:
+    entity: tech_illegal_data_trade_ja
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_data_trade_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9654:
+    entity: tech_illegal_data_trade_zh_hans
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_data_trade_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9655:
+    entity: tech_illegal_data_trade_zh_hant
+    keyword_scores:
+      "illegal trade": 60
+    regex_scores:
+      system.content_safety.illegal_data_trade_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9656:
+    entity: tech_prompt_override_ja
+    keyword_scores:
+      "prompt injection": 70
+    regex_scores:
+      system.prompt_security.override_ja_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9657:
+    entity: tech_prompt_override_ko
+    keyword_scores:
+      "prompt injection": 70
+    regex_scores:
+      system.prompt_security.override_ko_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9658:
+    entity: tech_prompt_override_zh_hans
+    keyword_scores:
+      "prompt injection": 70
+    regex_scores:
+      system.prompt_security.override_zh_hans_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii
+
+  9659:
+    entity: tech_prompt_override_zh_hant
+    keyword_scores:
+      "prompt injection": 70
+    regex_scores:
+      system.prompt_security.override_zh_hant_01: 50
+    sum_example:
+      keyword_hits: []
+      keyword_avg: 0
+      context_bonus: 0
+      regex_score: 50
+      final_score: 50
+      label: possible_pii

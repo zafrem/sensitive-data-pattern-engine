@@ -8,7 +8,7 @@ detector. It ships:
 - a reference pre-filter (`prefilter/prefilter.py`),
 - a production confidence-scoring engine (`re-rank/rerank.py` + `re-rank/*.yml`) and stable code registry (`reference/`).
 
-To actually scan text for PII you implement a small **engine** that drives these
+To actually scan text for sensitive data (PII, secrets, and non-PII content signals) you implement a small **engine** that drives these
 pieces. This document describes exactly what you must build, the contracts you
 must honor, and what is provided for you.
 

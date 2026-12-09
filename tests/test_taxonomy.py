@@ -71,7 +71,7 @@ class TestEntityCategories:
         assert key in TAXONOMY, f"{code} ({entity['entity']}): '{key}' not in taxonomy"
 
     def test_all_entities_covered(self):
-        assert len(ENTITIES) == 205
+        assert len(ENTITIES) == 316
 
     def test_no_fideslang_fields_in_regex_or_keywords(self):
         for f in (ROOT / "regex").rglob("*.yml"):

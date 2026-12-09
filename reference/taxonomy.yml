@@ -1,6 +1,6 @@
 version: "1.0"
 description: >
-  Hierarchical data-category taxonomy for the Sensitive Data Pattern Engine. Keys are dotted paths
+  Hierarchical data-category taxonomy for the Sensitive Data Pattern Engine (PII, credentials, organizational records and sensitive non-PII content signals). Keys are dotted paths
   with at most 3 depths (<domain>.<category>.<subcategory>); a key's parent is the key
   with its last segment removed. Every entity in reference/*.yml carries a `data_category`
   from this tree, and every pattern `id` in regex/**/*.yml uses the 3-depth form
@@ -205,3 +205,25 @@ categories:
     description: "Technical identifiers"
   system.technical.vulnerability_id:
     description: "CVE vulnerability identifiers"
+  system.prompt_security:
+    description: "Data that attempts to manipulate or leak LLM prompts"
+  system.prompt_security.prompt_injection:
+    description: "Prompt-injection markers: instruction overrides, chat delimiters, template bleed"
+  system.content_safety:
+    description: "Text signals relevant to trust and safety review"
+  system.content_safety.scam_phrase:
+    description: "Investment-scam and credential-phishing phrases"
+  system.content_safety.evasion_marker:
+    description: "Obfuscation used to evade text filters"
+  system.spam_signal:
+    description: "Signals of promotional or mass-produced content"
+  system.spam_signal.contact_redirect:
+    description: "Off-platform messenger/contact redirects"
+  system.spam_signal.ad_disclosure:
+    description: "Sponsored-content and affiliate disclosures"
+  system.content_safety.hate_speech:
+    description: "Hate-speech slurs and exclusion incitement"
+  system.content_safety.defamation:
+    description: "Insults, false accusations and doxxing threats aimed at a person"
+  system.content_safety.illegal_trade:
+    description: "Offers to trade illegal goods, stolen data or rented accounts"

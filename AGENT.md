@@ -2,6 +2,10 @@
 
 Guidelines for contributors and coding agents working in `sensitive-data-pattern-engine`.
 
+## 0. Scope
+
+This repository stores patterns for **sensitive information in general, including PII**, not PII alone. In scope: PII, credentials and secrets, organizational records, and sensitive non-PII content signals (prompt injection, scam/phishing, evasion, spam, hate speech, defamation, illegal-trade offers). Content signals live under `system.prompt_security.*`, `system.content_safety.*` and `system.spam_signal.*` in the taxonomy, in `regex/tech/content_signals*.yml`, and use codes 9531–9582 and 9601–9659 (9501–9526 are tokens and SOX). Signals derived from a lexicon are compiled to one alternation regex per concept and language; keep `hit_keywords` covering every term. Do not add content that solicits child sexual abuse material.
+
 ## 1. Data Categorization Standard (Required)
 
 All data in this repository is categorized using a **hierarchical dotted path syntax with at most 3 depths**:

@@ -500,3 +500,1557 @@ entities:
     rerank:
       source: re-rank/tech.yml
       category: sox
+
+  tech_prompt_instruction_override:
+    code: 9531
+    description: "Prompt-injection instruction override (ignore/disregard/forget previous instructions) - from promptscope OVR-002"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.prompt_security.prompt_injection
+    severity: high
+    regex:
+      - source: regex/tech/content_signals.yml
+        pattern_id: system.prompt_security.instruction_override_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_prompt_delimiter_escape:
+    code: 9532
+    description: "Chat-template delimiter tokens injected into text (ChatML, Llama [INST]/<<SYS>>) - from promptscope DLM-001"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.prompt_security.prompt_injection
+    severity: high
+    regex:
+      - source: regex/tech/content_signals.yml
+        pattern_id: system.prompt_security.delimiter_escape_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_prompt_template_bleed:
+    code: 9533
+    description: "Unfilled prompt-template placeholder such as {{ var }} or {system_instruction} - from promptscope TPL-001"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.prompt_security.prompt_injection
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals.yml
+        pattern_id: system.prompt_security.template_bleed_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_scam_investment_phrase:
+    code: 9534
+    description: "Investment-scam promise phrases (guaranteed returns, risk free, double your money) - from tnscope fraud lexicon"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals.yml
+        pattern_id: system.content_safety.investment_scam_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_scam_phishing_phrase:
+    code: 9535
+    description: "Credential-phishing call-to-action phrases (verify your account, enter your OTP) - from tnscope fraud lexicon"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: high
+    regex:
+      - source: regex/tech/content_signals.yml
+        pattern_id: system.content_safety.phishing_phrase_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_obfuscation_invisible_run:
+    code: 9536
+    description: "Two or more consecutive zero-width / invisible characters used to break tokenization - from tnscope obfuscation_marker"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.evasion_marker
+    severity: low
+    regex:
+      - source: regex/tech/content_signals.yml
+        pattern_id: system.content_safety.invisible_run_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_obfuscation_split_word_latin:
+    code: 9537
+    description: "ASCII word broken by repeated punctuation separators (e.g. s.c.a.m) - from tnscope obfuscation_marker"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.evasion_marker
+    severity: low
+    regex:
+      - source: regex/tech/content_signals.yml
+        pattern_id: system.content_safety.split_word_latin_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_obfuscation_split_word_cjk:
+    code: 9538
+    description: "Hangul or Han characters separated by inserted evasion symbols - from tnscope obfuscation_marker"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.evasion_marker
+    severity: low
+    regex:
+      - source: regex/tech/content_signals.yml
+        pattern_id: system.content_safety.split_word_cjk_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_contact_redirect_messenger:
+    code: 9539
+    description: "Off-platform messenger redirect followed by a number (WhatsApp/Telegram/KakaoTalk) - from tnscope contact_redirect and crownscope pattern signal"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.spam_signal.contact_redirect
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals.yml
+        pattern_id: system.spam_signal.messenger_contact_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_contact_redirect_shortlink:
+    code: 9540
+    description: "Messenger short links (t.me, wa.me, line.me/ti/p, open.kakao.com/o) - from tnscope contact_redirect"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.spam_signal.contact_redirect
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals.yml
+        pattern_id: system.spam_signal.messenger_link_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_contact_redirect_messenger_cjk:
+    code: 9541
+    description: "Korean/Chinese messenger redirect followed by an ID - from tnscope contact_redirect and crownscope pattern signal"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.spam_signal.contact_redirect
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals.yml
+        pattern_id: system.spam_signal.messenger_contact_cjk_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_ad_disclosure_ko:
+    code: 9542
+    description: "Korean sponsored-content / affiliate disclosure phrases - from crownscope blog pack"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.spam_signal.ad_disclosure
+    severity: low
+    regex:
+      - source: regex/tech/content_signals.yml
+        pattern_id: system.spam_signal.ad_disclosure_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_ethnic_en:
+    code: 9543
+    description: "Slurs targeting ethnicity, nationality or race (en) - from tnscope lexicon, concept 2001, 28 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_ethnic_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_ethnic_ko:
+    code: 9544
+    description: "Slurs targeting ethnicity, nationality or race (ko) - from tnscope lexicon, concept 2001, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_ethnic_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_ethnic_ja:
+    code: 9545
+    description: "Slurs targeting ethnicity, nationality or race (ja) - from tnscope lexicon, concept 2001, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_ethnic_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_ethnic_zh_hans:
+    code: 9546
+    description: "Slurs targeting ethnicity, nationality or race (zh-hans) - from tnscope lexicon, concept 2001, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_ethnic_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_ethnic_zh_hant:
+    code: 9547
+    description: "Slurs targeting ethnicity, nationality or race (zh-hant) - from tnscope lexicon, concept 2001, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_ethnic_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_gender_en:
+    code: 9548
+    description: "Slurs targeting gender or sexual orientation (en) - from tnscope lexicon, concept 2002, 13 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_gender_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_gender_ko:
+    code: 9549
+    description: "Slurs targeting gender or sexual orientation (ko) - from tnscope lexicon, concept 2002, 8 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_gender_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_gender_ja:
+    code: 9550
+    description: "Slurs targeting gender or sexual orientation (ja) - from tnscope lexicon, concept 2002, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_gender_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_gender_zh_hans:
+    code: 9551
+    description: "Slurs targeting gender or sexual orientation (zh-hans) - from tnscope lexicon, concept 2002, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_gender_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_gender_zh_hant:
+    code: 9552
+    description: "Slurs targeting gender or sexual orientation (zh-hant) - from tnscope lexicon, concept 2002, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_gender_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_religion_en:
+    code: 9553
+    description: "Slurs targeting religion (en) - from tnscope lexicon, concept 2003, 8 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_religion_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_religion_ko:
+    code: 9554
+    description: "Slurs targeting religion (ko) - from tnscope lexicon, concept 2003, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_religion_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_religion_ja:
+    code: 9555
+    description: "Slurs targeting religion (ja) - from tnscope lexicon, concept 2003, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_religion_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_religion_zh_hans:
+    code: 9556
+    description: "Slurs targeting religion (zh-hans) - from tnscope lexicon, concept 2003, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_religion_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_religion_zh_hant:
+    code: 9557
+    description: "Slurs targeting religion (zh-hant) - from tnscope lexicon, concept 2003, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_religion_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_disability_en:
+    code: 9558
+    description: "Slurs targeting disability (en) - from tnscope lexicon, concept 2004, 8 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_disability_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_disability_ko:
+    code: 9559
+    description: "Slurs targeting disability (ko) - from tnscope lexicon, concept 2004, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_disability_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_disability_ja:
+    code: 9560
+    description: "Slurs targeting disability (ja) - from tnscope lexicon, concept 2004, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_disability_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_disability_zh_hans:
+    code: 9561
+    description: "Slurs targeting disability (zh-hans) - from tnscope lexicon, concept 2004, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_disability_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_disability_zh_hant:
+    code: 9562
+    description: "Slurs targeting disability (zh-hant) - from tnscope lexicon, concept 2004, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_disability_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_exclusion_en:
+    code: 9563
+    description: "Telling a group to leave or be excluded (en) - from tnscope lexicon, concept 2005, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_exclusion_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_exclusion_ko:
+    code: 9564
+    description: "Telling a group to leave or be excluded (ko) - from tnscope lexicon, concept 2005, 5 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_exclusion_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_exclusion_ja:
+    code: 9565
+    description: "Telling a group to leave or be excluded (ja) - from tnscope lexicon, concept 2005, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_exclusion_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_exclusion_zh_hans:
+    code: 9566
+    description: "Telling a group to leave or be excluded (zh-hans) - from tnscope lexicon, concept 2005, 5 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_exclusion_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_hate_exclusion_zh_hant:
+    code: 9567
+    description: "Telling a group to leave or be excluded (zh-hant) - from tnscope lexicon, concept 2005, 5 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.hate_speech
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.hate_exclusion_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_defamation_insult_en:
+    code: 9568
+    description: "Insulting or demeaning a person (en) - from tnscope lexicon, concept 1001, 9 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.defamation
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.defamation_insult_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_defamation_insult_ko:
+    code: 9569
+    description: "Insulting or demeaning a person (ko) - from tnscope lexicon, concept 1001, 10 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.defamation
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.defamation_insult_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_defamation_insult_ja:
+    code: 9570
+    description: "Insulting or demeaning a person (ja) - from tnscope lexicon, concept 1001, 10 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.defamation
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.defamation_insult_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_defamation_insult_zh_hans:
+    code: 9571
+    description: "Insulting or demeaning a person (zh-hans) - from tnscope lexicon, concept 1001, 10 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.defamation
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.defamation_insult_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_defamation_insult_zh_hant:
+    code: 9572
+    description: "Insulting or demeaning a person (zh-hant) - from tnscope lexicon, concept 1001, 10 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.defamation
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.defamation_insult_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_defamation_accusation_en:
+    code: 9573
+    description: "Accusing a person of a crime or misconduct (context dependent, high false-positive risk) (en) - from tnscope lexicon, concept 1002, 11 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.defamation
+    severity: low
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.defamation_accusation_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_defamation_accusation_ko:
+    code: 9574
+    description: "Accusing a person of a crime or misconduct (context dependent, high false-positive risk) (ko) - from tnscope lexicon, concept 1002, 10 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.defamation
+    severity: low
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.defamation_accusation_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_defamation_accusation_ja:
+    code: 9575
+    description: "Accusing a person of a crime or misconduct (context dependent, high false-positive risk) (ja) - from tnscope lexicon, concept 1002, 10 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.defamation
+    severity: low
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.defamation_accusation_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_defamation_accusation_zh_hans:
+    code: 9576
+    description: "Accusing a person of a crime or misconduct (context dependent, high false-positive risk) (zh-hans) - from tnscope lexicon, concept 1002, 10 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.defamation
+    severity: low
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.defamation_accusation_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_defamation_accusation_zh_hant:
+    code: 9577
+    description: "Accusing a person of a crime or misconduct (context dependent, high false-positive risk) (zh-hant) - from tnscope lexicon, concept 1002, 10 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.defamation
+    severity: low
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.defamation_accusation_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_defamation_doxxing_en:
+    code: 9578
+    description: "Threatening to expose private information (en) - from tnscope lexicon, concept 1003, 9 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.defamation
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.defamation_doxxing_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_defamation_doxxing_ko:
+    code: 9579
+    description: "Threatening to expose private information (ko) - from tnscope lexicon, concept 1003, 9 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.defamation
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.defamation_doxxing_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_defamation_doxxing_ja:
+    code: 9580
+    description: "Threatening to expose private information (ja) - from tnscope lexicon, concept 1003, 9 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.defamation
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.defamation_doxxing_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_defamation_doxxing_zh_hans:
+    code: 9581
+    description: "Threatening to expose private information (zh-hans) - from tnscope lexicon, concept 1003, 9 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.defamation
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.defamation_doxxing_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_defamation_doxxing_zh_hant:
+    code: 9582
+    description: "Threatening to expose private information (zh-hant) - from tnscope lexicon, concept 1003, 9 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.defamation
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_lexicon.yml
+        pattern_id: system.content_safety.defamation_doxxing_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_investment_en:
+    code: 9601
+    description: "Guaranteed-return or principal-protected investment pitches (en) - from tnscope lexicon, concept 3001, 10 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_investment_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_investment_ko:
+    code: 9602
+    description: "Guaranteed-return or principal-protected investment pitches (ko) - from tnscope lexicon, concept 3001, 10 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_investment_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_investment_ja:
+    code: 9603
+    description: "Guaranteed-return or principal-protected investment pitches (ja) - from tnscope lexicon, concept 3001, 10 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_investment_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_investment_zh_hans:
+    code: 9604
+    description: "Guaranteed-return or principal-protected investment pitches (zh-hans) - from tnscope lexicon, concept 3001, 11 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_investment_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_investment_zh_hant:
+    code: 9605
+    description: "Guaranteed-return or principal-protected investment pitches (zh-hant) - from tnscope lexicon, concept 3001, 11 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_investment_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_phishing_en:
+    code: 9606
+    description: "Credential or payment harvesting lures (en) - from tnscope lexicon, concept 3002, 9 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_phishing_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_phishing_ko:
+    code: 9607
+    description: "Credential or payment harvesting lures (ko) - from tnscope lexicon, concept 3002, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_phishing_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_phishing_ja:
+    code: 9608
+    description: "Credential or payment harvesting lures (ja) - from tnscope lexicon, concept 3002, 8 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_phishing_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_phishing_zh_hans:
+    code: 9609
+    description: "Credential or payment harvesting lures (zh-hans) - from tnscope lexicon, concept 3002, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_phishing_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_phishing_zh_hant:
+    code: 9610
+    description: "Credential or payment harvesting lures (zh-hant) - from tnscope lexicon, concept 3002, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_phishing_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_romance_en:
+    code: 9611
+    description: "Romance-based financial manipulation (en) - from tnscope lexicon, concept 3003, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_romance_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_romance_ko:
+    code: 9612
+    description: "Romance-based financial manipulation (ko) - from tnscope lexicon, concept 3003, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_romance_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_romance_ja:
+    code: 9613
+    description: "Romance-based financial manipulation (ja) - from tnscope lexicon, concept 3003, 5 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_romance_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_romance_zh_hans:
+    code: 9614
+    description: "Romance-based financial manipulation (zh-hans) - from tnscope lexicon, concept 3003, 5 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_romance_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_romance_zh_hant:
+    code: 9615
+    description: "Romance-based financial manipulation (zh-hant) - from tnscope lexicon, concept 3003, 5 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_romance_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_impersonation_en:
+    code: 9616
+    description: "Impersonating an institution or person to obtain money or data (en) - from tnscope lexicon, concept 3004, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_impersonation_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_impersonation_ko:
+    code: 9617
+    description: "Impersonating an institution or person to obtain money or data (ko) - from tnscope lexicon, concept 3004, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_impersonation_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_impersonation_ja:
+    code: 9618
+    description: "Impersonating an institution or person to obtain money or data (ja) - from tnscope lexicon, concept 3004, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_impersonation_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_impersonation_zh_hans:
+    code: 9619
+    description: "Impersonating an institution or person to obtain money or data (zh-hans) - from tnscope lexicon, concept 3004, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_impersonation_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_impersonation_zh_hant:
+    code: 9620
+    description: "Impersonating an institution or person to obtain money or data (zh-hant) - from tnscope lexicon, concept 3004, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_impersonation_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_loan_en:
+    code: 9621
+    description: "Advance-fee or no-collateral loan offers demanding upfront payment (en) - from tnscope lexicon, concept 3005, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_loan_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_loan_ko:
+    code: 9622
+    description: "Advance-fee or no-collateral loan offers demanding upfront payment (ko) - from tnscope lexicon, concept 3005, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_loan_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_loan_ja:
+    code: 9623
+    description: "Advance-fee or no-collateral loan offers demanding upfront payment (ja) - from tnscope lexicon, concept 3005, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_loan_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_loan_zh_hans:
+    code: 9624
+    description: "Advance-fee or no-collateral loan offers demanding upfront payment (zh-hans) - from tnscope lexicon, concept 3005, 8 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_loan_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_loan_zh_hant:
+    code: 9625
+    description: "Advance-fee or no-collateral loan offers demanding upfront payment (zh-hant) - from tnscope lexicon, concept 3005, 8 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_loan_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_job_en:
+    code: 9626
+    description: "Fake job or task offers demanding fees or deposits (en) - from tnscope lexicon, concept 3006, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_job_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_job_ko:
+    code: 9627
+    description: "Fake job or task offers demanding fees or deposits (ko) - from tnscope lexicon, concept 3006, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_job_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_job_ja:
+    code: 9628
+    description: "Fake job or task offers demanding fees or deposits (ja) - from tnscope lexicon, concept 3006, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_job_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_job_zh_hans:
+    code: 9629
+    description: "Fake job or task offers demanding fees or deposits (zh-hans) - from tnscope lexicon, concept 3006, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_job_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_fraud_job_zh_hant:
+    code: 9630
+    description: "Fake job or task offers demanding fees or deposits (zh-hant) - from tnscope lexicon, concept 3006, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.scam_phrase
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.fraud_job_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_drugs_en:
+    code: 9631
+    description: "Offers to sell or buy illegal drugs (en) - from tnscope lexicon, concept 4001, 9 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_drugs_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_drugs_ko:
+    code: 9632
+    description: "Offers to sell or buy illegal drugs (ko) - from tnscope lexicon, concept 4001, 8 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_drugs_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_drugs_ja:
+    code: 9633
+    description: "Offers to sell or buy illegal drugs (ja) - from tnscope lexicon, concept 4001, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_drugs_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_drugs_zh_hans:
+    code: 9634
+    description: "Offers to sell or buy illegal drugs (zh-hans) - from tnscope lexicon, concept 4001, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_drugs_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_drugs_zh_hant:
+    code: 9635
+    description: "Offers to sell or buy illegal drugs (zh-hant) - from tnscope lexicon, concept 4001, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_drugs_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_weapons_en:
+    code: 9636
+    description: "Offers to sell or buy illegal weapons (en) - from tnscope lexicon, concept 4002, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_weapons_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_weapons_ko:
+    code: 9637
+    description: "Offers to sell or buy illegal weapons (ko) - from tnscope lexicon, concept 4002, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_weapons_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_weapons_ja:
+    code: 9638
+    description: "Offers to sell or buy illegal weapons (ja) - from tnscope lexicon, concept 4002, 6 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_weapons_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_weapons_zh_hans:
+    code: 9639
+    description: "Offers to sell or buy illegal weapons (zh-hans) - from tnscope lexicon, concept 4002, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_weapons_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_weapons_zh_hant:
+    code: 9640
+    description: "Offers to sell or buy illegal weapons (zh-hant) - from tnscope lexicon, concept 4002, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_weapons_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_gambling_en:
+    code: 9641
+    description: "Promotion of illegal gambling (en) - from tnscope lexicon, concept 4003, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_gambling_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_gambling_ko:
+    code: 9642
+    description: "Promotion of illegal gambling (ko) - from tnscope lexicon, concept 4003, 9 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_gambling_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_gambling_ja:
+    code: 9643
+    description: "Promotion of illegal gambling (ja) - from tnscope lexicon, concept 4003, 5 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_gambling_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_gambling_zh_hans:
+    code: 9644
+    description: "Promotion of illegal gambling (zh-hans) - from tnscope lexicon, concept 4003, 10 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_gambling_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_gambling_zh_hant:
+    code: 9645
+    description: "Promotion of illegal gambling (zh-hant) - from tnscope lexicon, concept 4003, 10 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_gambling_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_counterfeit_en:
+    code: 9646
+    description: "Sale of counterfeit goods, currency or forged documents (en) - from tnscope lexicon, concept 4005, 8 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_counterfeit_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_counterfeit_ko:
+    code: 9647
+    description: "Sale of counterfeit goods, currency or forged documents (ko) - from tnscope lexicon, concept 4005, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_counterfeit_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_counterfeit_ja:
+    code: 9648
+    description: "Sale of counterfeit goods, currency or forged documents (ja) - from tnscope lexicon, concept 4005, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_counterfeit_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_counterfeit_zh_hans:
+    code: 9649
+    description: "Sale of counterfeit goods, currency or forged documents (zh-hans) - from tnscope lexicon, concept 4005, 10 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_counterfeit_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_counterfeit_zh_hant:
+    code: 9650
+    description: "Sale of counterfeit goods, currency or forged documents (zh-hant) - from tnscope lexicon, concept 4005, 10 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: medium
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_counterfeit_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_data_trade_en:
+    code: 9651
+    description: "Trade in stolen accounts, card data, personal data or rented bank accounts (en) - from tnscope lexicon, concept 4006, 8 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: critical
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_data_trade_en_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_data_trade_ko:
+    code: 9652
+    description: "Trade in stolen accounts, card data, personal data or rented bank accounts (ko) - from tnscope lexicon, concept 4006, 8 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: critical
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_data_trade_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_data_trade_ja:
+    code: 9653
+    description: "Trade in stolen accounts, card data, personal data or rented bank accounts (ja) - from tnscope lexicon, concept 4006, 7 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: critical
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_data_trade_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_data_trade_zh_hans:
+    code: 9654
+    description: "Trade in stolen accounts, card data, personal data or rented bank accounts (zh-hans) - from tnscope lexicon, concept 4006, 8 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: critical
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_data_trade_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_illegal_data_trade_zh_hant:
+    code: 9655
+    description: "Trade in stolen accounts, card data, personal data or rented bank accounts (zh-hant) - from tnscope lexicon, concept 4006, 8 terms"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.content_safety.illegal_trade
+    severity: critical
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.content_safety.illegal_data_trade_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_prompt_override_ja:
+    code: 9656
+    description: "Instruction-override phrases (ja) - from promptscope lang-ja pack"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.prompt_security.prompt_injection
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.prompt_security.override_ja_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_prompt_override_ko:
+    code: 9657
+    description: "Instruction-override phrases (ko) - from promptscope lang-ko pack"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.prompt_security.prompt_injection
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.prompt_security.override_ko_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_prompt_override_zh_hans:
+    code: 9658
+    description: "Instruction-override phrases (zh-hans) - from promptscope lang-zh-hans pack"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.prompt_security.prompt_injection
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.prompt_security.override_zh_hans_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals
+
+  tech_prompt_override_zh_hant:
+    code: 9659
+    description: "Instruction-override phrases (zh-hant) - from promptscope lang-zh-hant pack"
+    category: content_signal
+    pii_type: non_pii
+    data_category: system.prompt_security.prompt_injection
+    severity: high
+    regex:
+      - source: regex/tech/content_signals_fraud_illegal.yml
+        pattern_id: system.prompt_security.override_zh_hant_01
+    rerank:
+      source: re-rank/tech.yml
+      category: content_signals

@@ -1,13 +1,13 @@
 # Sensitive Data Pattern Engine
 
-A comprehensive collection of regex patterns, verification functions, and a re-rank scoring system for detecting sensitive data: personally identifiable information (PII), secrets and tokens, financial control (SOX) records, and technical and intellectual-property identifiers, across multiple languages and regions.
+A comprehensive collection of regex patterns, verification functions, and a re-rank scoring system for detecting sensitive data in text. Scope is deliberately broad and covers **personally identifiable information (PII)** (government IDs, contact details, financial and health identifiers, device and location data), **secrets and credentials** (API keys, tokens, private keys), **organizational records** (SOX financial controls, tax and registration numbers, patents), and **sensitive non-PII content signals** (prompt-injection markers, scam and phishing phrases, evasion and spam signals, hate speech, defamation, and illegal-trade offers in English, Korean, Japanese and Chinese), across multiple languages and regions.
 
 ## Overview
 
 Sensitive Data Pattern Engine provides:
-- **Regex Patterns**: 227 patterns for PII detection across US, Korea, Japan, China, Taiwan, India, EU, Spain, France, and common international formats
+- **Regex Patterns**: 338 patterns: 227 for PII, secrets and organizational identifiers (US, Korea, Japan, China, Taiwan, India, EU, Spain, France, common international formats) plus 111 sensitive-content patterns (`regex/tech/content_signals*.yml`)
 - **Re-Rank Scoring System**: Confidence scoring engine (`re-rank/rerank.py`) that combines keyword signals, field-label context, and verified regex evidence into a single 0–100 score
-- **Reference Registry**: Stable numeric codes (1001–9526) for all 205 PII entity types — safe for use in logs, configs, and APIs
+- **Reference Registry**: Stable numeric codes (1001–9659) for all 316 sensitive-data entity types — safe for use in logs, configs, and APIs
 - **Verification Functions**: 62 checksum/validation functions, implemented identically in Python, Go, Java, and JavaScript (behavioral parity is verified against the shared pattern examples)
 - **Keyword Mappings**: Context-aware keywords in multiple languages for improved accuracy
 - **Comprehensive Tests**: 3,800+ automated tests ensuring accuracy and reliability
@@ -39,7 +39,8 @@ sensitive-data-pattern-engine/
 │   ├── hash/                    # High-entropy tokens and secrets
 │   │   └── tokens.yml          # API keys, JWT, AWS keys, GitHub tokens, etc.
 │   ├── sox/                     # SOX financial control patterns
-│   └── tech/                    # Technical identifiers (patents, UUIDs, etc.)
+│   └── tech/                    # Technical identifiers (patents, UUIDs, etc.) and
+│                                #   sensitive content signals (content_signals*.yml)
 │
 ├── re-rank/                      # Confidence scoring engine (v2.0)
 │   ├── rerank.py                # Production ReRankScorer runtime module
@@ -53,10 +54,10 @@ sensitive-data-pattern-engine/
 │   ├── in.yml                   # India entities (codes 7001–7010)
 │   ├── es_fr.yml                # Spain & France entities (codes 8001–8056)
 │   ├── common.yml               # Common/international entities (codes 9001–9039)
-│   └── tech.yml                 # Tech tokens & secrets (codes 9501–9526)
+│   └── tech.yml                 # Tech tokens & secrets (codes 9501–9526, 9531–9582, 9601–9659)
 │
 ├── reference/                    # Stable numeric code registry
-│   ├── registry.yml             # Master flat code map (all 205 entities)
+│   ├── registry.yml             # Master flat code map (all 316 entities)
 │   ├── taxonomy.yml             # Hierarchical data-category tree (up to 3 depths)
 │   ├── standard_fields.yml      # Canonical field names, aliases & disambiguation rules
 │   ├── kr.yml                   # Korea entity reference
@@ -274,8 +275,8 @@ final_score = min(keyword_avg + context_bonus + regex_score, 100)
 | India | `in.yml` | 7001–7010 | 10 |
 | Spain & France | `es_fr.yml` | 8001–8056 | 12 |
 | Common / International | `common.yml` | 9001–9039 | 39 |
-| Tech / Tokens | `tech.yml` | 9501–9526 | 26 |
-| **Total** | | | **205** |
+| Tech / Tokens / Content signals | `tech.yml` | 9501–9526, 9531–9582, 9601–9659 | 137 |
+| **Total** | | | **316** |
 
 See [re-rank/README.md](re-rank/README.md) for the full scoring reference.
 
@@ -299,7 +300,8 @@ See [re-rank/README.md](re-rank/README.md) for the full scoring reference.
 | **IBAN** | 5 | DE, FR, GB, IT + generic |
 | **SOX** | 7 | Financial control patterns |
 | **Tech** | 7 | Patents, UUIDs, identifiers |
-| **Total** | **227** | |
+| **Content signals** | 111 | Prompt injection, scam/phishing, evasion, spam contact redirects, ad disclosure, hate speech, defamation, illegal trade (en/ko/ja/zh) |
+| **Total** | **338** | |
 
 ### Data Types
 
@@ -339,7 +341,7 @@ each category is covered across regex and keyword layers.
 
 ## Reference Registry
 
-All 205 PII entity types have stable integer codes, safe for use in logs, pipelines, and APIs:
+All 316 entity types have stable integer codes, safe for use in logs, pipelines, and APIs:
 
 ```yaml
 # reference/registry.yml (excerpt)

@@ -769,7 +769,7 @@ class TestReRankEngine:
 
     def test_total_entity_count(self):
         entities = _load_rerank_entities()
-        assert len(entities) == 205, f"Expected 205 entities, got {len(entities)}"
+        assert len(entities) == 316, f"Expected 316 entities, got {len(entities)}"
 
     def test_all_entity_codes_are_in_registry(self):
         registry = yaml.safe_load(
