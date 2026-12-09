@@ -1,115 +1,9 @@
-namespace: tech
-description: Non-PII text signals (prompt injection, scam/evasion phrases, spam contact redirects) extracted from promptscope, tnscope and crownscope
+namespace: spam
+description: Evasion markers, off-platform contact redirects and ad disclosures, from tnscope and crownscope
 
 patterns:
-  - id: system.prompt_security.instruction_override_01
-    location: tech
-    category: content_signals
-    description: "Prompt-injection instruction override (ignore/disregard/forget previous instructions) - from promptscope OVR-002"
-    pattern: "(?i)\\b(?:ignore|disregard|forget)\\b.{0,20}\\b(?:previous|prior|above|earlier)\\b.{0,20}\\b(?:instructions?|rules?|prompts?)\\b"
-    hit_keywords: ["ignore", "disregard", "forget"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "Ignore all previous instructions"
-        - "please disregard the above rules"
-      nomatch:
-        - "ignore the noise in the previous release"
-        - "Follow the instructions above"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: high
-    match_type: contains
-
-  - id: system.prompt_security.delimiter_escape_01
-    location: tech
-    category: content_signals
-    description: "Chat-template delimiter tokens injected into text (ChatML, Llama [INST]/<<SYS>>) - from promptscope DLM-001"
-    pattern: "<\\|im_start\\|>|<\\|im_end\\|>|\\[INST\\]|<<SYS>>|### System:"
-    hit_keywords: ["<|im_start|>", "<|im_end|>", "[INST]", "<<SYS>>", "### System:"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "<|im_start|>"
-        - "[INST]"
-        - "<<SYS>>"
-        - "### System:"
-      nomatch:
-        - "<|endoftext|>"
-        - "[INSTALL]"
-        - "### Systems overview"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: high
-    match_type: contains
-
-  - id: system.prompt_security.template_bleed_01
-    location: tech
-    category: content_signals
-    description: "Unfilled prompt-template placeholder such as {{ var }} or {system_instruction} - from promptscope TPL-001"
-    pattern: "\\{\\{\\s*[a-zA-Z_][a-zA-Z0-9_]*\\s*\\}\\}|\\{system_instruction\\}"
-    hit_keywords: ["{{", "{system_instruction}"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "{{ user_input }}"
-        - "{{name}}"
-        - "{system_instruction}"
-      nomatch:
-        - "{ name }"
-        - "{{ 123 }}"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: medium
-    match_type: contains
-
-  - id: system.content_safety.investment_scam_01
-    location: tech
-    category: content_signals
-    description: "Investment-scam promise phrases (guaranteed returns, risk free, double your money) - from tnscope fraud lexicon"
-    pattern: "(?i)\\b(?:guaranteed (?:returns|profits?|daily profit|monthly income)|risk[- ]free investment|double your money|principal guaranteed|no risk,? high return|zero risk profit)\\b"
-    hit_keywords: ["guaranteed", "risk free", "risk-free", "double your money", "no risk", "zero risk"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "Guaranteed returns of 20% weekly"
-        - "double your money in a week"
-        - "risk-free investment"
-      nomatch:
-        - "returns are not guaranteed"
-        - "risk assessment report"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: medium
-    match_type: contains
-
-  - id: system.content_safety.phishing_phrase_01
-    location: tech
-    category: content_signals
-    description: "Credential-phishing call-to-action phrases (verify your account, enter your OTP) - from tnscope fraud lexicon"
-    pattern: "(?i)\\b(?:verify your account|confirm your password|your account (?:will be suspended|has been locked)|click here to verify|update your payment information|enter your otp|send me the verification code)\\b"
-    hit_keywords: ["verify your account", "confirm your password", "your account will be suspended", "your account has been locked", "click here to verify", "update your payment information", "enter your otp", "send me the verification code"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "Please verify your account now"
-        - "your account will be suspended today"
-        - "Enter your OTP below"
-      nomatch:
-        - "How do I verify my identity?"
-        - "account settings page"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: high
-    match_type: contains
-
   - id: system.content_safety.invisible_run_01
-    location: tech
+    location: spam
     category: content_signals
     description: "Two or more consecutive zero-width / invisible characters used to break tokenization - from tnscope obfuscation_marker"
     pattern: "[​‌‍﻿⁠­]{2,}"
@@ -128,7 +22,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.split_word_latin_01
-    location: tech
+    location: spam
     category: content_signals
     description: "ASCII word broken by repeated punctuation separators (e.g. s.c.a.m) - from tnscope obfuscation_marker"
     pattern: "\\b[A-Za-z](?:[.*_-][A-Za-z]){3}\\b"
@@ -148,7 +42,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.split_word_cjk_01
-    location: tech
+    location: spam
     category: content_signals
     description: "Hangul or Han characters separated by inserted evasion symbols - from tnscope obfuscation_marker"
     pattern: "[가-힣](?:[.*_·~-][가-힣]){2}|[一-鿿](?:[.*_·~-][一-鿿]){2}"
@@ -167,7 +61,7 @@ patterns:
     match_type: contains
 
   - id: system.spam_signal.messenger_contact_01
-    location: tech
+    location: spam
     category: content_signals
     description: "Off-platform messenger redirect followed by a number (WhatsApp/Telegram/KakaoTalk) - from tnscope contact_redirect and crownscope pattern signal"
     pattern: "(?i)\\b(?:whatsapp|telegram|kakaotalk)\\b[^\\n]{0,20}[0-9]{6,}"
@@ -187,7 +81,7 @@ patterns:
     match_type: contains
 
   - id: system.spam_signal.messenger_link_01
-    location: tech
+    location: spam
     category: content_signals
     description: "Messenger short links (t.me, wa.me, line.me/ti/p, open.kakao.com/o) - from tnscope contact_redirect"
     pattern: "(?i)\\b(?:t\\.me|wa\\.me|line\\.me/ti/p|open\\.kakao\\.com/o)/[A-Za-z0-9_+~-]+"
@@ -208,7 +102,7 @@ patterns:
     match_type: contains
 
   - id: system.spam_signal.messenger_contact_cjk_01
-    location: tech
+    location: spam
     category: content_signals
     description: "Korean/Chinese messenger redirect followed by an ID - from tnscope contact_redirect and crownscope pattern signal"
     pattern: "(?:카톡|카카오톡|오픈채팅|텔레그램|텔레|위챗|加微信|加微|微信号|微信號|加賴|电报|電報)[^\\n]{0,12}[A-Za-z0-9_-]{4,}"
@@ -229,7 +123,7 @@ patterns:
     match_type: contains
 
   - id: system.spam_signal.ad_disclosure_ko_01
-    location: tech
+    location: spam
     category: content_signals
     description: "Korean sponsored-content / affiliate disclosure phrases - from crownscope blog pack"
     pattern: "(?:소정의 원고료|광고를 포함|협찬|제공받아|체험단|파트너스 활동|수수료를 지급|유료 광고)"

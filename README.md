@@ -5,7 +5,7 @@ A comprehensive collection of regex patterns, verification functions, and a re-r
 ## Overview
 
 Sensitive Data Pattern Engine provides:
-- **Regex Patterns**: 338 patterns: 227 for PII, secrets and organizational identifiers (US, Korea, Japan, China, Taiwan, India, EU, Spain, France, common international formats) plus 111 sensitive-content patterns (`regex/tech/content_signals*.yml`)
+- **Regex Patterns**: 338 patterns: 227 for PII, secrets and organizational identifiers (US, Korea, Japan, China, Taiwan, India, EU, Spain, France, common international formats) plus 111 sensitive-content patterns in `regex/hate/`, `regex/defamation/`, `regex/fraud/`, `regex/illegal/`, `regex/prompt/` and `regex/spam/`
 - **Re-Rank Scoring System**: Confidence scoring engine (`re-rank/rerank.py`) that combines keyword signals, field-label context, and verified regex evidence into a single 0–100 score
 - **Reference Registry**: Stable numeric codes (1001–9659) for all 316 sensitive-data entity types — safe for use in logs, configs, and APIs
 - **Verification Functions**: 62 checksum/validation functions, implemented identically in Python, Go, Java, and JavaScript (behavioral parity is verified against the shared pattern examples)
@@ -39,8 +39,13 @@ sensitive-data-pattern-engine/
 │   ├── hash/                    # High-entropy tokens and secrets
 │   │   └── tokens.yml          # API keys, JWT, AWS keys, GitHub tokens, etc.
 │   ├── sox/                     # SOX financial control patterns
-│   └── tech/                    # Technical identifiers (patents, UUIDs, etc.) and
-│                                #   sensitive content signals (content_signals*.yml)
+│   ├── tech/                    # Technical identifiers (patents, UUIDs, etc.)
+│   ├── hate/                    # Hate-speech slurs, en/ko/ja/zh (tnscope)
+│   ├── defamation/              # Insults, false accusations, doxxing threats
+│   ├── fraud/                   # Scam, phishing, romance, loan and job-scam phrases
+│   ├── illegal/                 # Illegal drug, weapon, gambling, counterfeit and data trade
+│   ├── prompt/                  # Prompt-injection markers (promptscope)
+│   └── spam/                    # Evasion markers, contact redirects, ad disclosures
 │
 ├── re-rank/                      # Confidence scoring engine (v2.0)
 │   ├── rerank.py                # Production ReRankScorer runtime module

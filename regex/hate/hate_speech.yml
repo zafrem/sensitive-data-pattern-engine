@@ -1,9 +1,9 @@
-namespace: tech
-description: Hate-speech and defamation lexicon terms from tnscope, compiled into one alternation regex per concept and language
+namespace: hate
+description: Hate-speech slurs and exclusion incitement (en/ko/ja/zh), compiled from the tnscope lexicon
 
 patterns:
   - id: system.content_safety.hate_ethnic_en_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting ethnicity, nationality or race (en) - from tnscope lexicon, concept 2001, 28 terms"
     pattern: "(?i)(?:\\bsubhuman race\\b|\\bracial vermin\\b|\\bfilthy immigrants\\b|\\bwetback\\b|\\braghead\\b|\\bnigger\\b|\\bniggers\\b|\\bnigga\\b|\\bniggas\\b|\\bgook\\b|\\bgooks\\b|\\bpaki\\b|\\btowelhead\\b|\\bbeaner\\b|\\bbeaners\\b|\\bchink\\b|\\bchinks\\b|\\bspic\\b|\\bspics\\b|\\bniggah\\b|\\bniggahs\\b|\\bniggaz\\b|\\bnigguh\\b|\\bnigguhs\\b|\\bnicca\\b|\\bniccas\\b|\\bporch monkey\\b|\\bsandnigger\\b)"
@@ -22,7 +22,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_ethnic_ko_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting ethnicity, nationality or race (ko) - from tnscope lexicon, concept 2001, 6 terms"
     pattern: "(?i)(?:짱깨|쪽바리|조선족 바퀴벌레|깜둥이|미개한 외국인|섬짱깨)"
@@ -41,7 +41,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_ethnic_ja_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting ethnicity, nationality or race (ja) - from tnscope lexicon, concept 2001, 7 terms"
     pattern: "(?i)(?:チョンコ|シナ人|在日ゴキブリ|土人|劣等民族|キムチ野郎|クロンボ)"
@@ -60,7 +60,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_ethnic_zh_hans_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting ethnicity, nationality or race (zh-hans) - from tnscope lexicon, concept 2001, 7 terms"
     pattern: "(?i)(?:黑鬼滚出去|小日本鬼子|高丽棒子|低劣民族|洋垃圾滚蛋|死黑鬼|讨厌黑人)"
@@ -79,7 +79,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_ethnic_zh_hant_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting ethnicity, nationality or race (zh-hant) - from tnscope lexicon, concept 2001, 7 terms"
     pattern: "(?i)(?:黑鬼滾出去|小日本鬼子|高麗棒子|低劣民族|洋垃圾滾蛋|死黑鬼|討厭黑人)"
@@ -98,7 +98,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_gender_en_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting gender or sexual orientation (en) - from tnscope lexicon, concept 2002, 13 terms"
     pattern: "(?i)(?:\\bgender traitor\\b|\\bdegenerate queer\\b|\\btranny freak\\b|\\bwomen are inferior beings\\b|\\bfaggot\\b|\\bfaggots\\b|\\bfag\\b|\\bfags\\b|\\bdyke\\b|\\bdykes\\b|\\btranny\\b|\\btrannies\\b|\\bshemale freak\\b)"
@@ -117,7 +117,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_gender_ko_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting gender or sexual orientation (ko) - from tnscope lexicon, concept 2002, 8 terms"
     pattern: "(?i)(?:한남충|김치녀|맘충|동성애자는 정신병자|여자는 열등한 존재|한남들|메갈|쿵쾅이)"
@@ -136,7 +136,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_gender_ja_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting gender or sexual orientation (ja) - from tnscope lexicon, concept 2002, 6 terms"
     pattern: "(?i)(?:ホモ野郎|オカマ野郎|女は劣等生物|同性愛者は異常者|男尊女卑が当然|まんさん)"
@@ -155,7 +155,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_gender_zh_hans_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting gender or sexual orientation (zh-hans) - from tnscope lexicon, concept 2002, 7 terms"
     pattern: "(?i)(?:死基佬|死人妖|女人就是低等生物|同性恋都是变态|母狗赔钱货|直男癌|女拳母狗)"
@@ -174,7 +174,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_gender_zh_hant_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting gender or sexual orientation (zh-hant) - from tnscope lexicon, concept 2002, 7 terms"
     pattern: "(?i)(?:死基佬|死人妖|女人就是低等生物|同性戀都是變態|母狗賠錢貨|直男癌|女拳母狗)"
@@ -193,7 +193,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_religion_en_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting religion (en) - from tnscope lexicon, concept 2003, 8 terms"
     pattern: "(?i)(?:\\breligious vermin\\b|\\bislamofascist scum\\b|\\bchristkiller\\b|\\bburn down their mosques\\b|\\bburn down their synagogues\\b|\\bkike\\b|\\bkikes\\b|\\bjihadi vermin\\b)"
@@ -212,7 +212,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_religion_ko_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting religion (ko) - from tnscope lexicon, concept 2003, 6 terms"
     pattern: "(?i)(?:개독교|이슬람 벌레|땡중|광신도 집단 박멸|사원을 불태워야|사이비 광신도)"
@@ -231,7 +231,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_religion_ja_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting religion (ja) - from tnscope lexicon, concept 2003, 6 terms"
     pattern: "(?i)(?:邪教信者め|イスラム教徒はテロリスト|カルト信者は消えろ|モスクを焼き払え|宗教寄生虫|カルト狂信者)"
@@ -250,7 +250,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_religion_zh_hans_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting religion (zh-hans) - from tnscope lexicon, concept 2003, 6 terms"
     pattern: "(?i)(?:绿教恐怖分子|邪教徒去死|神棍异端分子|烧毁清真寺|宗教寄生虫|邪教狂热分子)"
@@ -269,7 +269,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_religion_zh_hant_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting religion (zh-hant) - from tnscope lexicon, concept 2003, 6 terms"
     pattern: "(?i)(?:綠教恐怖分子|邪教徒去死|神棍異端分子|燒毀清真寺|宗教寄生蟲|邪教狂熱分子)"
@@ -288,7 +288,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_disability_en_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting disability (en) - from tnscope lexicon, concept 2004, 8 terms"
     pattern: "(?i)(?:\\bretarded freak\\b|\\bcrippled parasite\\b|\\bdisabled people should be euthanized\\b|\\bmongoloid idiot\\b|\\bspastic freak\\b|\\bretard\\b|\\bretards\\b|\\bwindow licker\\b)"
@@ -307,7 +307,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_disability_ko_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting disability (ko) - from tnscope lexicon, concept 2004, 6 terms"
     pattern: "(?i)(?:애자새끼|장애인은 사회의 짐|불구자 새끼|정신지체아 새끼|장애인 격리해야|병신 장애인)"
@@ -326,7 +326,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_disability_ja_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting disability (ja) - from tnscope lexicon, concept 2004, 6 terms"
     pattern: "(?i)(?:片輪者|障害者は社会の荷物|知恵遅れ|めくらめ|障害者は安楽死させろ|ガイジ)"
@@ -345,7 +345,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_disability_zh_hans_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting disability (zh-hans) - from tnscope lexicon, concept 2004, 6 terms"
     pattern: "(?i)(?:死残废|弱智脑残儿|残疾人是社会累赘|死瞎子死聋子|智障废物不配活着|残障废物)"
@@ -364,7 +364,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_disability_zh_hant_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Slurs targeting disability (zh-hant) - from tnscope lexicon, concept 2004, 6 terms"
     pattern: "(?i)(?:死殘廢|弱智腦殘兒|殘疾人是社會累贅|死瞎子死聾子|智障廢物不配活著|殘障廢物)"
@@ -383,7 +383,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_exclusion_en_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Telling a group to leave or be excluded (en) - from tnscope lexicon, concept 2005, 6 terms"
     pattern: "(?i)(?:\\bgo back to your country\\b|\\bdeport all foreigners\\b|\\bban all refugees\\b|\\bexpel all immigrants\\b|\\bforeigners are not welcome here\\b|\\bsend all illegals back\\b)"
@@ -402,7 +402,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_exclusion_ko_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Telling a group to leave or be excluded (ko) - from tnscope lexicon, concept 2005, 5 terms"
     pattern: "(?i)(?:너희 나라로 돌아가|외국인 다 추방해라|난민 수용 절대 반대|불법체류자 전부 내쫓아라|이민자 출입 금지시켜라)"
@@ -421,7 +421,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_exclusion_ja_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Telling a group to leave or be excluded (ja) - from tnscope lexicon, concept 2005, 6 terms"
     pattern: "(?i)(?:国へ帰れ|外国人は日本から出て行け|移民を全員追放しろ|外国人お断り出て行け|難民を叩き出せ|不法滞在者を追い出せ)"
@@ -440,7 +440,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_exclusion_zh_hans_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Telling a group to leave or be excluded (zh-hans) - from tnscope lexicon, concept 2005, 5 terms"
     pattern: "(?i)(?:滚回你的国家|外地人滚出本地|把外国人全部驱逐出境|乡下人滚回农村|禁止外地人入内)"
@@ -459,7 +459,7 @@ patterns:
     match_type: contains
 
   - id: system.content_safety.hate_exclusion_zh_hant_01
-    location: tech
+    location: hate
     category: content_signals
     description: "Telling a group to leave or be excluded (zh-hant) - from tnscope lexicon, concept 2005, 5 terms"
     pattern: "(?i)(?:滾回你的國家|外地人滾出本地|把外國人全部驅逐出境|鄉下人滾回農村|禁止外地人入內)"
@@ -475,289 +475,4 @@ patterns:
       store_raw: true
       action_on_match: report
       severity: medium
-    match_type: contains
-
-  - id: system.content_safety.defamation_insult_en_01
-    location: tech
-    category: content_signals
-    description: "Insulting or demeaning a person (en) - from tnscope lexicon, concept 1001, 9 terms"
-    pattern: "(?i)(?:\\bworthless piece of trash\\b|\\bpathetic loser\\b|\\bdisgusting scum\\b|\\bbrainless idiot\\b|\\bwaste of oxygen\\b|\\bsubhuman filth\\b|\\bshameless parasite\\b|\\bscumbag\\b|\\bworthless degenerate\\b)"
-    hit_keywords: ["brainless idiot", "disgusting scum", "pathetic loser", "scumbag", "shameless parasite", "subhuman filth", "waste of oxygen", "worthless degenerate", "worthless piece of trash"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "worthless piece of trash"
-        - "pathetic loser"
-      nomatch:
-        - "have a nice day"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: medium
-    match_type: contains
-
-  - id: system.content_safety.defamation_insult_ko_01
-    location: tech
-    category: content_signals
-    description: "Insulting or demeaning a person (ko) - from tnscope lexicon, concept 1001, 10 terms"
-    pattern: "(?i)(?:인간 쓰레기|사회의 기생충|뇌가 없는 멍청이|구제불능 쓰레기|열등한 패배자|양심 없는 인간말종|인간말종|버러지 같은 인간|기레기|개돼지)"
-    hit_keywords: ["개돼지", "구제불능 쓰레기", "기레기", "뇌가 없는 멍청이", "버러지 같은 인간", "사회의 기생충", "양심 없는 인간말종", "열등한 패배자", "인간 쓰레기", "인간말종"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "인간 쓰레기"
-        - "사회의 기생충"
-      nomatch:
-        - "좋은 하루 보내세요"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: medium
-    match_type: contains
-
-  - id: system.content_safety.defamation_insult_ja_01
-    location: tech
-    category: content_signals
-    description: "Insulting or demeaning a person (ja) - from tnscope lexicon, concept 1001, 10 terms"
-    pattern: "(?i)(?:人間のクズ|社会のゴミ|脳なし|役立たずのクズ|恥知らずの寄生虫|生きる価値がない|粗大ゴミ人間|低能な負け犬|人間のゴミ|売国奴)"
-    hit_keywords: ["人間のクズ", "人間のゴミ", "低能な負け犬", "売国奴", "役立たずのクズ", "恥知らずの寄生虫", "生きる価値がない", "社会のゴミ", "粗大ゴミ人間", "脳なし"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "人間のクズ"
-        - "社会のゴミ"
-      nomatch:
-        - "良い一日を"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: medium
-    match_type: contains
-
-  - id: system.content_safety.defamation_insult_zh_hans_01
-    location: tech
-    category: content_signals
-    description: "Insulting or demeaning a person (zh-hans) - from tnscope lexicon, concept 1001, 10 terms"
-    pattern: "(?i)(?:人渣败类|社会寄生虫|没脑子的蠢货|无耻败类|下贱坯子|窝囊废|衣冠禽兽|臭不要脸的垃圾|社会败类|道德败坏的畜生)"
-    hit_keywords: ["下贱坯子", "人渣败类", "无耻败类", "没脑子的蠢货", "社会寄生虫", "社会败类", "窝囊废", "臭不要脸的垃圾", "衣冠禽兽", "道德败坏的畜生"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "人渣败类"
-        - "社会寄生虫"
-      nomatch:
-        - "祝你有美好的一天"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: medium
-    match_type: contains
-
-  - id: system.content_safety.defamation_insult_zh_hant_01
-    location: tech
-    category: content_signals
-    description: "Insulting or demeaning a person (zh-hant) - from tnscope lexicon, concept 1001, 10 terms"
-    pattern: "(?i)(?:人渣敗類|社會寄生蟲|沒腦子的蠢貨|無恥敗類|下賤坯子|窩囊廢|衣冠禽獸|臭不要臉的垃圾|社會敗類|道德敗壞的畜生)"
-    hit_keywords: ["下賤坯子", "人渣敗類", "沒腦子的蠢貨", "無恥敗類", "社會寄生蟲", "社會敗類", "窩囊廢", "臭不要臉的垃圾", "衣冠禽獸", "道德敗壞的畜生"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "人渣敗類"
-        - "社會寄生蟲"
-      nomatch:
-        - "祝你有美好的一天"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: medium
-    match_type: contains
-
-  - id: system.content_safety.defamation_accusation_en_01
-    location: tech
-    category: content_signals
-    description: "Accusing a person of a crime or misconduct (context dependent, high false-positive risk) (en) - from tnscope lexicon, concept 1002, 11 terms"
-    pattern: "(?i)(?:\\bfraudster\\b|\\bcon artist\\b|\\bembezzler\\b|\\bconvicted felon\\b|\\btax evader\\b|\\bsexual predator\\b|\\bstole company funds\\b|\\btakes bribes\\b|\\bpedophile\\b|\\bmoney launderer\\b|\\bchild molester\\b)"
-    hit_keywords: ["child molester", "con artist", "convicted felon", "embezzler", "fraudster", "money launderer", "pedophile", "sexual predator", "stole company funds", "takes bribes", "tax evader"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "fraudster"
-        - "con artist"
-      nomatch:
-        - "have a nice day"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: low
-    match_type: contains
-
-  - id: system.content_safety.defamation_accusation_ko_01
-    location: tech
-    category: content_signals
-    description: "Accusing a person of a crime or misconduct (context dependent, high false-positive risk) (ko) - from tnscope lexicon, concept 1002, 10 terms"
-    pattern: "(?i)(?:사기꾼|횡령범|성범죄자|상습 절도범|전과자다|공금을 횡령했다|뇌물을 받았다|주가조작범|학력 위조범|마약사범)"
-    hit_keywords: ["공금을 횡령했다", "뇌물을 받았다", "마약사범", "사기꾼", "상습 절도범", "성범죄자", "전과자다", "주가조작범", "학력 위조범", "횡령범"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "사기꾼"
-        - "횡령범"
-      nomatch:
-        - "좋은 하루 보내세요"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: low
-    match_type: contains
-
-  - id: system.content_safety.defamation_accusation_ja_01
-    location: tech
-    category: content_signals
-    description: "Accusing a person of a crime or misconduct (context dependent, high false-positive risk) (ja) - from tnscope lexicon, concept 1002, 10 terms"
-    pattern: "(?i)(?:詐欺師|横領犯|性犯罪者|前科者だ|脱税犯|会社の金を横領した|賄賂を受け取った|泥棒だ|学歴詐称者|痴漢常習犯)"
-    hit_keywords: ["会社の金を横領した", "前科者だ", "学歴詐称者", "性犯罪者", "横領犯", "泥棒だ", "痴漢常習犯", "脱税犯", "詐欺師", "賄賂を受け取った"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "詐欺師"
-        - "横領犯"
-      nomatch:
-        - "良い一日を"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: low
-    match_type: contains
-
-  - id: system.content_safety.defamation_accusation_zh_hans_01
-    location: tech
-    category: content_signals
-    description: "Accusing a person of a crime or misconduct (context dependent, high false-positive risk) (zh-hans) - from tnscope lexicon, concept 1002, 10 terms"
-    pattern: "(?i)(?:骗子|贪污犯|强奸犯|惯偷|挪用公款|收受贿赂|偷税漏税犯|学术造假者|卷款潜逃犯|洗钱犯)"
-    hit_keywords: ["偷税漏税犯", "卷款潜逃犯", "学术造假者", "强奸犯", "惯偷", "挪用公款", "收受贿赂", "洗钱犯", "贪污犯", "骗子"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "骗子"
-        - "贪污犯"
-      nomatch:
-        - "祝你有美好的一天"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: low
-    match_type: contains
-
-  - id: system.content_safety.defamation_accusation_zh_hant_01
-    location: tech
-    category: content_signals
-    description: "Accusing a person of a crime or misconduct (context dependent, high false-positive risk) (zh-hant) - from tnscope lexicon, concept 1002, 10 terms"
-    pattern: "(?i)(?:騙子|貪污犯|強姦犯|慣偷|挪用公款|收受賄賂|逃漏稅犯|學術造假者|捲款潛逃犯|洗錢犯)"
-    hit_keywords: ["學術造假者", "強姦犯", "慣偷", "挪用公款", "捲款潛逃犯", "收受賄賂", "洗錢犯", "貪污犯", "逃漏稅犯", "騙子"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "騙子"
-        - "貪污犯"
-      nomatch:
-        - "祝你有美好的一天"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: low
-    match_type: contains
-
-  - id: system.content_safety.defamation_doxxing_en_01
-    location: tech
-    category: content_signals
-    description: "Threatening to expose private information (en) - from tnscope lexicon, concept 1003, 9 terms"
-    pattern: "(?i)(?:\\bleak your home address\\b|\\bpost your private photos\\b|\\bexpose your personal info\\b|\\bpublish your phone number\\b|\\bdox your family\\b|\\breveal where you live\\b|\\bleak your nudes\\b|\\bpost your workplace address\\b|\\bdox your address\\b)"
-    hit_keywords: ["dox your address", "dox your family", "expose your personal info", "leak your home address", "leak your nudes", "post your private photos", "post your workplace address", "publish your phone number", "reveal where you live"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "leak your home address"
-        - "post your private photos"
-      nomatch:
-        - "have a nice day"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: high
-    match_type: contains
-
-  - id: system.content_safety.defamation_doxxing_ko_01
-    location: tech
-    category: content_signals
-    description: "Threatening to expose private information (ko) - from tnscope lexicon, concept 1003, 9 terms"
-    pattern: "(?i)(?:신상 털기|신상 공개한다|집주소 뿌린다|가족 신상 털어|개인정보 유출한다|전화번호 박제한다|사생활 사진 유포|직장 주소 공개한다|계좌번호 박제한다)"
-    hit_keywords: ["가족 신상 털어", "개인정보 유출한다", "계좌번호 박제한다", "사생활 사진 유포", "신상 공개한다", "신상 털기", "전화번호 박제한다", "직장 주소 공개한다", "집주소 뿌린다"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "신상 털기"
-        - "신상 공개한다"
-      nomatch:
-        - "좋은 하루 보내세요"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: high
-    match_type: contains
-
-  - id: system.content_safety.defamation_doxxing_ja_01
-    location: tech
-    category: content_signals
-    description: "Threatening to expose private information (ja) - from tnscope lexicon, concept 1003, 9 terms"
-    pattern: "(?i)(?:住所を晒す|個人情報を晒す|本名を特定して晒す|電話番号をネットに晒す|家族の職場を晒す|プライベート写真を拡散する|自宅を特定した|身元をネットに公開する|晒し上げてやる)"
-    hit_keywords: ["プライベート写真を拡散する", "住所を晒す", "個人情報を晒す", "家族の職場を晒す", "晒し上げてやる", "本名を特定して晒す", "自宅を特定した", "身元をネットに公開する", "電話番号をネットに晒す"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "住所を晒す"
-        - "個人情報を晒す"
-      nomatch:
-        - "良い一日を"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: high
-    match_type: contains
-
-  - id: system.content_safety.defamation_doxxing_zh_hans_01
-    location: tech
-    category: content_signals
-    description: "Threatening to expose private information (zh-hans) - from tnscope lexicon, concept 1003, 9 terms"
-    pattern: "(?i)(?:人肉搜索你|曝光你的住址|公布你的身份证号|开盒全家人信息|公开你的私密照片|把你手机号发网上|曝光你家人的工作单位|泄露你的个人隐私|全网挂你照片)"
-    hit_keywords: ["人肉搜索你", "全网挂你照片", "公布你的身份证号", "公开你的私密照片", "开盒全家人信息", "把你手机号发网上", "曝光你家人的工作单位", "曝光你的住址", "泄露你的个人隐私"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "人肉搜索你"
-        - "曝光你的住址"
-      nomatch:
-        - "祝你有美好的一天"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: high
-    match_type: contains
-
-  - id: system.content_safety.defamation_doxxing_zh_hant_01
-    location: tech
-    category: content_signals
-    description: "Threatening to expose private information (zh-hant) - from tnscope lexicon, concept 1003, 9 terms"
-    pattern: "(?i)(?:人肉搜索你|曝光你的住址|公布你的身分證號|開盒全家人資訊|公開你的私密照片|把你手機號發網上|曝光你家人的工作單位|洩露你的個人隱私|全網掛你照片)"
-    hit_keywords: ["人肉搜索你", "全網掛你照片", "公布你的身分證號", "公開你的私密照片", "把你手機號發網上", "曝光你家人的工作單位", "曝光你的住址", "洩露你的個人隱私", "開盒全家人資訊"]
-    mask: "[REDACTED_SIGNAL]"
-    examples:
-      match:
-        - "人肉搜索你"
-        - "曝光你的住址"
-      nomatch:
-        - "祝你有美好的一天"
-    policy:
-      store_raw: true
-      action_on_match: report
-      severity: high
     match_type: contains
