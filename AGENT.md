@@ -1,6 +1,6 @@
 # AGENT.md
 
-Guidelines for contributors and coding agents working in `pii-pattern-engine`.
+Guidelines for contributors and coding agents working in `sensitive-data-pattern-engine`.
 
 ## 1. Data Categorization Standard (Required)
 
@@ -95,7 +95,7 @@ use canonical names from [`reference/standard_fields.yml`](reference/standard_fi
 - **4-language verification parity**: Any addition or change to a verification function must be kept behaviorally identical across all 4 implementations:
   - `verification/python/verification.py`
   - `verification/golang/verification.go`
-  - `verification/java/src/main/java/com/piipatternengine/verification/Verification.java`
+  - `verification/java/src/main/java/com/sensitivedatapatternengine/verification/Verification.java`
   - `verification/javascript/verification.js`
 
 ## 6. Verification Checklist Before Committing

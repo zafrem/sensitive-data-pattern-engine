@@ -1,4 +1,4 @@
-"""Re-rank confidence scoring engine for PII Pattern Engine."""
+"""Re-rank confidence scoring engine for Sensitive Data Pattern Engine."""
 
 from .rerank import ReRankScorer, ScoredFinding
 

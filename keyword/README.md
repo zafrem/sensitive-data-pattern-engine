@@ -62,9 +62,9 @@ metadata:
 - **iban** - International Bank Account Numbers
 
 **Related Patterns:**
-- `pii-pattern-engine/regex/pii/*/banks.yml`
-- `pii-pattern-engine/regex/pii/common/credit-cards.yml`
-- `pii-pattern-engine/regex/pii/iban.yml`
+- `sensitive-data-pattern-engine/regex/pii/*/banks.yml`
+- `sensitive-data-pattern-engine/regex/pii/common/credit-cards.yml`
+- `sensitive-data-pattern-engine/regex/pii/iban.yml`
 
 ### Identification (`identification.yml`)
 - **ssn** - US Social Security Numbers
@@ -74,9 +74,9 @@ metadata:
 - **drivers_license** - Driver's license numbers
 
 **Related Patterns:**
-- `pii-pattern-engine/regex/pii/us/ssn.yml`
-- `pii-pattern-engine/regex/pii/kr/rrn.yml`
-- `pii-pattern-engine/regex/pii/*/identification.yml`
+- `sensitive-data-pattern-engine/regex/pii/us/ssn.yml`
+- `sensitive-data-pattern-engine/regex/pii/kr/rrn.yml`
+- `sensitive-data-pattern-engine/regex/pii/*/identification.yml`
 
 ### Contact (`contact.yml`)
 - **email** - Email addresses
@@ -84,9 +84,9 @@ metadata:
 - **address** - Physical addresses
 
 **Related Patterns:**
-- `pii-pattern-engine/regex/pii/common/email.yml`
-- `pii-pattern-engine/regex/pii/*/phone.yml`
-- `pii-pattern-engine/regex/pii/*/other.yml` (addresses)
+- `sensitive-data-pattern-engine/regex/pii/common/email.yml`
+- `sensitive-data-pattern-engine/regex/pii/*/phone.yml`
+- `sensitive-data-pattern-engine/regex/pii/*/other.yml` (addresses)
 
 ### Network (`network.yml`)
 - **ip_address** - IPv4/IPv6 addresses
@@ -94,8 +94,8 @@ metadata:
 - **mac_address** - MAC addresses
 
 **Related Patterns:**
-- `pii-pattern-engine/regex/pii/common/ip.yml`
-- `pii-pattern-engine/regex/pii/common/urls.yml`
+- `sensitive-data-pattern-engine/regex/pii/common/ip.yml`
+- `sensitive-data-pattern-engine/regex/pii/common/urls.yml`
 
 ### Personal (`personal.yml`)
 - **name** - Personal names
@@ -105,7 +105,7 @@ metadata:
 - **nationality** - Citizenship/nationality
 
 **Related Patterns:**
-- Various patterns in `pii-pattern-engine/regex/pii/*/other.yml`
+- Various patterns in `sensitive-data-pattern-engine/regex/pii/*/other.yml`
 
 ## Usage
 
@@ -117,7 +117,7 @@ Use keywords to filter or prioritize pattern matches based on surrounding text:
 from datadetector import Engine, load_registry
 
 # Load patterns and keywords
-registry = load_registry(paths=["pii-pattern-engine/regex/pii/us/ssn.yml"])
+registry = load_registry(paths=["sensitive-data-pattern-engine/regex/pii/us/ssn.yml"])
 engine = Engine(registry)
 
 # Text with context
@@ -158,7 +158,7 @@ Use keywords to determine which patterns to load:
 ```python
 # User mentions "bank account" - load bank-related patterns
 if "bank" in user_query.lower():
-    registry = load_registry(paths=["pii-pattern-engine/regex/pii/*/banks.yml"])
+    registry = load_registry(paths=["sensitive-data-pattern-engine/regex/pii/*/banks.yml"])
 ```
 
 ## Adding New Keywords
@@ -189,7 +189,7 @@ categories:
 
 ## Integration with Pattern Files
 
-Keywords complement the regex patterns in `pii-pattern-engine/regex/pii/` and `pii-pattern-engine/regex/hash/`:
+Keywords complement the regex patterns in `sensitive-data-pattern-engine/regex/pii/` and `sensitive-data-pattern-engine/regex/hash/`:
 
 | Keyword Category | Pattern Files |
 |-----------------|---------------|

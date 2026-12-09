@@ -1,4 +1,4 @@
-"""Production Re-Rank Scoring Engine for PII Pattern Engine.
+"""Production Re-Rank Scoring Engine for Sensitive Data Pattern Engine.
 
 Combines three additive signals into a calibrated 0–100 confidence score:
     final_score = min(keyword_avg + context_bonus + regex_score, 100)
@@ -30,7 +30,7 @@ from typing import Any, Callable, Dict, Iterable, List, NamedTuple, Optional, Se
 import yaml
 
 def _get_repo_root() -> Path:
-    env_root = os.getenv("PII_PATTERN_ENGINE_ROOT")
+    env_root = os.getenv("SENSITIVE_DATA_PATTERN_ENGINE_ROOT")
     if env_root:
         return Path(env_root)
     return Path(__file__).resolve().parent.parent

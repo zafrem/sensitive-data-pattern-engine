@@ -124,11 +124,11 @@ def _get_repo_root() -> Path:
     """Determine the project root that holds datas/, keyword/, regex/, etc.
 
     Defaults to three levels up from this file (the repo layout, which also
-    works for editable installs). Set the ``PII_PATTERN_ENGINE_ROOT``
+    works for editable installs). Set the ``SENSITIVE_DATA_PATTERN_ENGINE_ROOT``
     environment variable to point at the data directory for a non-editable
     installation where the data ships outside the Python package.
     """
-    env_root = os.getenv("PII_PATTERN_ENGINE_ROOT")
+    env_root = os.getenv("SENSITIVE_DATA_PATTERN_ENGINE_ROOT")
     if env_root:
         return Path(env_root)
     return Path(__file__).parent.parent.parent
@@ -136,7 +136,7 @@ def _get_repo_root() -> Path:
 
 def _get_data_path() -> Path:
     """Determine data directory path."""
-    # Data is in pii-pattern-engine/datas/
+    # Data is in sensitive-data-pattern-engine/datas/
     return _get_repo_root() / "datas"
 
 
@@ -388,7 +388,7 @@ def _get_no_words(lang: str) -> Set[str]:
         return _NO_WORDS_CACHE[lang]
 
     no_words = set()
-    # Configuration is in pii-pattern-engine/keyword/no_words.yml
+    # Configuration is in sensitive-data-pattern-engine/keyword/no_words.yml
     config_path = _get_repo_root() / "keyword" / "no_words.yml"
 
     if config_path.exists() and yaml is not None:

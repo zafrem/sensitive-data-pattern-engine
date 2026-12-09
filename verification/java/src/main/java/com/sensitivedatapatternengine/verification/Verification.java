@@ -1,4 +1,4 @@
-package com.piipatternengine.verification;
+package com.sensitivedatapatternengine.verification;
 
 import java.math.BigInteger;
 import java.nio.file.Files;

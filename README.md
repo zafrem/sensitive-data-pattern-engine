@@ -1,10 +1,10 @@
-# PII Pattern Engine
+# Sensitive Data Pattern Engine
 
-A comprehensive collection of regex patterns, verification functions, and a re-rank scoring system for detecting personally identifiable information (PII) and sensitive data across multiple languages and regions.
+A comprehensive collection of regex patterns, verification functions, and a re-rank scoring system for detecting sensitive data: personally identifiable information (PII), secrets and tokens, financial control (SOX) records, and technical and intellectual-property identifiers, across multiple languages and regions.
 
 ## Overview
 
-PII Pattern Engine provides:
+Sensitive Data Pattern Engine provides:
 - **Regex Patterns**: 227 patterns for PII detection across US, Korea, Japan, China, Taiwan, India, EU, Spain, France, and common international formats
 - **Re-Rank Scoring System**: Confidence scoring engine (`re-rank/rerank.py`) that combines keyword signals, field-label context, and verified regex evidence into a single 0–100 score
 - **Reference Registry**: Stable numeric codes (1001–9526) for all 205 PII entity types — safe for use in logs, configs, and APIs
@@ -22,7 +22,7 @@ PII Pattern Engine provides:
 ## Project Structure
 
 ```
-pii-pattern-engine/
+sensitive-data-pattern-engine/
 ├── regex/                        # Regex pattern definitions (YAML)
 │   ├── pii/                     # Personally Identifiable Information
 │   │   ├── us/                 # United States (SSN, passport, phone, etc.)
@@ -78,7 +78,7 @@ pii-pattern-engine/
 │   │   ├── verification.go
 │   │   └── go.mod
 │   ├── java/
-│   │   └── src/main/java/com/piipatternengine/verification/
+│   │   └── src/main/java/com/sensitivedatapatternengine/verification/
 │   │       └── Verification.java
 │   ├── javascript/
 │   │   └── verification.js
@@ -123,8 +123,8 @@ pii-pattern-engine/
 ### Installation
 
 ```bash
-git clone https://github.com/zafrem/pii-pattern-engine.git
-cd pii-pattern-engine
+git clone https://github.com/zafrem/sensitive-data-pattern-engine.git
+cd sensitive-data-pattern-engine
 
 # Install as an editable library (pulls in the runtime dependency, PyYAML)
 pip install -e .
@@ -137,7 +137,7 @@ pip install -e ".[vector]"   # optional ML/vector Korean name verification
 The verification code loads its data (`datas/`, `keyword/`, …) relative to the
 project root. An editable install (`pip install -e .`) works out of the box. For
 a non-editable install where the data ships outside the package, point the
-engine at the data with the `PII_PATTERN_ENGINE_ROOT` environment variable.
+engine at the data with the `SENSITIVE_DATA_PATTERN_ENGINE_ROOT` environment variable.
 
 ### Running Tests
 

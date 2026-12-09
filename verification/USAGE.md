@@ -2,12 +2,12 @@
 
 ## Overview
 
-The verification functions have been centralized in `pii-pattern-engine/verification/python/` to enable code reuse across different pattern detection implementations and languages.
+The verification functions have been centralized in `sensitive-data-pattern-engine/verification/python/` to enable code reuse across different pattern detection implementations and languages.
 
 ## Directory Structure
 
 ```
-pii-pattern-engine/
+sensitive-data-pattern-engine/
 ├── verification/
 │   ├── README.md              # Full documentation
 │   ├── USAGE.md               # This file - Quick usage guide
@@ -28,7 +28,7 @@ pii-pattern-engine/
 
 ```python
 # Direct import from verification module
-from pii_pattern_engine.verification.python import (
+from verification.python import (
     high_entropy_token,
     luhn,
     iban_mod97,
@@ -130,7 +130,7 @@ is_valid = validator("4532015112830366")
 
 ## Using in Pattern YAML Files
 
-In your pattern definition files (e.g., `pii-pattern-engine/regex/hash/tokens.yml`):
+In your pattern definition files (e.g., `sensitive-data-pattern-engine/regex/hash/tokens.yml`):
 
 ```yaml
 patterns:
@@ -146,14 +146,14 @@ patterns:
 
 To implement verification functions in other languages:
 
-1. Create a directory: `pii-pattern-engine/verification/<language>/`
+1. Create a directory: `sensitive-data-pattern-engine/verification/<language>/`
 2. Implement the same functions with equivalent logic
 3. Maintain consistent function signatures
 4. Update the main README with usage examples
 
 Example for Go:
 ```go
-// pii-pattern-engine/verification/golang/verification.go
+// sensitive-data-pattern-engine/verification/golang/verification.go
 package verification
 
 func HighEntropyToken(value string) bool {

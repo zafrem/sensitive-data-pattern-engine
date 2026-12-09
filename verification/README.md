@@ -15,7 +15,7 @@ verification/
 ├── golang/             # Go implementation
 │   └── verification.go # Verification functions
 └── java/               # Java implementation
-    └── src/main/java/com/piipatternengine/verification/Verification.java
+    └── src/main/java/com/sensitivedatapatternengine/verification/Verification.java
 ```
 
 ## Verification Functions
@@ -101,7 +101,7 @@ Python uses database-backed lookups (`*_addresses.csv`) with a province/prefectu
 
 ```python
 # Import from the verification module
-from pii_pattern_engine.verification.python import high_entropy_token, luhn
+from verification.python import high_entropy_token, luhn
 
 # Use in pattern validation
 if high_entropy_token("ghp_1a2B3c4D5e6F7g8H9i0J1k2L3m4N5o6P7q8R9s0T"):
@@ -114,7 +114,7 @@ if luhn("4532015112830366"):
 ### Adding Custom Verification Functions
 
 ```python
-from pii_pattern_engine.verification.python import register_verification_function
+from verification.python import register_verification_function
 
 def custom_verify(value: str) -> bool:
     # Your custom validation logic
@@ -150,7 +150,7 @@ if verification.HighEntropyToken("ghp_1a2B3c4D5e6F7g8H9i0J1k2L3m4N5o6P7q8R9s0T")
 ### Java
 
 ```java
-import com.piipatternengine.verification.Verification;
+import com.sensitivedatapatternengine.verification.Verification;
 
 if (Verification.highEntropyToken("ghp_1a2B3c4D5e6F7g8H9i0J1k2L3m4N5o6P7q8R9s0T")) {
     System.out.println("Valid high-entropy token");

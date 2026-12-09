@@ -1,6 +1,6 @@
 version: "1.0"
 description: >
-  Hierarchical data-category taxonomy for the PII Pattern Engine. Keys are dotted paths
+  Hierarchical data-category taxonomy for the Sensitive Data Pattern Engine. Keys are dotted paths
   with at most 3 depths (<domain>.<category>.<subcategory>); a key's parent is the key
   with its last segment removed. Every entity in reference/*.yml carries a `data_category`
   from this tree, and every pattern `id` in regex/**/*.yml uses the 3-depth form
